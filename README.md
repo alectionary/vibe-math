@@ -58,6 +58,7 @@ results are listed under Start here.
 ## Start here
 
 - **Research lessons:** [what worked and the workflow for the next investigation](RESEARCH-LESSONS.md).
+- **Peer projects:** [MIT-licensed projects on replication, paper-error checking and research integrity](PEER_PROJECTS.md).
 - **Research paper:** [dyadic rank–support formalization (PDF)](formalization/dyadic-rank/paper/output/pdf/dyadic-rank-support.pdf) and [LaTeX source](formalization/dyadic-rank/paper/main.tex).
 - **Cyclic lifted-product paper:** [girth-eight characterization and decoding consequences (PDF)](formalization/cyclic-lifts/paper/output/pdf/cyclic-lift-girth-eight.pdf), [results and evidence](formalization/cyclic-lifts/README.md), and [complete Lean proof guide](formalization/cyclic-lifts/paper/LEAN-PROOF-GUIDE.md).
 
