@@ -1,0 +1,1307 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{listings,xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Rectangle Criteria for Girth Eight in Cyclic Lifted-Product Codes},pdfauthor={},pdfsubject={Lean verification, absorbing sets, expansion, and decoding}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Zr}{\mathbb Z/r\mathbb Z}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\HX}{H_{\mathsf X}}
+\newcommand{\HZ}{H_{\mathsf Z}}
+\newcommand{\GX}{G_{\mathsf X}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\laterlean}[2]{\href{https://github.com/alectionary/vibe-math/blob/c5561734e1b91c55911703ef4930f6e718624453/formalization/dyadic-rank/#1.lean}{#2}}
+\newcommand{\laterreport}[2]{\href{https://github.com/alectionary/vibe-math/blob/c5561734e1b91c55911703ef4930f6e718624453/formalization/cyclic-lifts/#1.md}{#2}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\lstset{basicstyle=\small\ttfamily,columns=fullflexible,keepspaces=true,
+  frame=single,framerule=.3pt,breaklines=true,showstringspaces=false,escapeinside={(*@}{@*)},
+  literate={∀}{{$\forall$}}1 {≠}{{$\ne$}}1 {∧}{{$\land$}}1 {ℕ}{{$\mathbb N$}}1
+  {→}{{$\to$}}1 {∈}{{$\in$}}1 {¬}{{$\neg$}}1 {≤}{{$\le$}}1
+  {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1}
+\setlength{\emergencystretch}{2em}
+\title{Rectangle Criteria for Girth Eight in Cyclic Lifted-Product Codes:\\
+A Lean-Verified Criterion and Decoding Case Studies}
+\author{}
+\date{October 22, 2026; revised October 23, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Freij-Hollanti, Morris and \v Sapokait\.{e} asked for sufficient conditions,
+expressed through $2\times2$ submatrices, for a cyclic lifted-product Tanner
+graph to attain its maximum possible girth of eight, and for an analysis of
+the resulting decoding-relevant properties. We give an exact criterion:
+individual rectangle voltages must be nonzero and specified pairs of
+rectangle voltages must not cancel. The characterization for the expanded
+binary matrix is proved in Lean. For the degree-three case we derive a
+bijection between eight-cycles and minimum $(4,4)$ absorbing sets, a stopping
+set lower bound, and local syndrome bounds. A connected girth-eight family
+with conductance tending to zero shows that the criterion alone does not
+ensure uniform expansion. Exhaustive optimization at lift size fourteen
+reduces the absorbing-set count from 3,150 to the fixed-family minimum of 2,520 while preserving
+252 physical and ten logical qubits. In an independent, paired min-sum
+experiment with 100,000 errors per noise level, one structural minimizer's recovery
+failure rate falls from $4.385\%$ to $2.523\%$ at physical error probability
+$4\%$. The girth criterion answers the definite mathematical part of the source
+question; the broader decoding program remains open. The benchmark does not
+isolate absorbing-set count as the cause of improvement: a new exhaustive
+low-weight census gives baseline distance six and distance at least eight
+for the other three codes. We distinguish Lean-checked theorems, written structural
+proofs, exact finite computations and statistical evidence.
+\end{abstract}
+
+\section{The source question and the scope of our answer}\label{sec:question}
+
+In Section~5 of \emph{Graphical Analysis of Lifted Product Code
+Constructions}, Freij-Hollanti, Morris and \v Sapokait\.{e} explicitly ask
+for \emph{``not just necessary, but sufficient conditions''} for the Tanner
+graph to have \emph{``maximum possible girth of $8$''}, together with the
+effects on other decoding-relevant graph properties~\cite{FHM2026}.
+The question concerns the cyclic, single-base-matrix lifted-product
+construction. It is presented as an open research question, rather than a
+numbered conjecture. Its first part asks for a definite mathematical
+criterion; its second part proposes a broader structural and experimental
+program.
+
+We answer the first part by an equivalence in the entries of the original
+base matrix, not a test requiring construction of the much larger binary
+parity-check matrix. For the second part we establish specific consequences
+for degree-three graphs, a limitation on expansion, and a finite optimization
+and decoding study. These are partial answers to the broader research
+program, not a general performance characterization. Table~\ref{tab:scope} specifies the extent of each answer.
+The degree-three conclusions concern fully populated $3\times3$ bases;
+the girth theorem holds in every dimension with at least two rows and two
+columns.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{P{.24\linewidth}P{.43\linewidth}P{.23\linewidth}}
+\toprule
+Question & Answer & Evidence \\
+\midrule
+Sufficient girth conditions & A necessary and sufficient rectangle-pair criterion & General Lean proof \\
+Absorbing sets & In degree three, minimum sets are exactly the four-variable eight-cycle supports & Lean bijection; written $(4,4)$ profile \\
+Stopping sets and syndromes & Stopping size at least six; local cancellation bounds & Lean general lower bound and witness \\
+Connectivity and expansion & Connectivity is separate; connected girth-eight graphs can have vanishing conductance & Written argument; finite checks \\
+Finite design and decoding & Exact minimum in the specified normalized family; paired decoder comparison & Exhaustive search and Monte Carlo \\
+\bottomrule
+\end{tabular}
+\caption{Completed girth criterion and partial answers to the broader decoding program, with evidence levels.}
+\label{tab:scope}
+\end{table}
+
+\section{Predecessors and chronology}\label{sec:history}
+
+Fossorier's exponent-sum criterion supplies the classical short-cycle
+congruences~\cite{Fossorier2004}. Smarandache and Mitchell develop necessary
+and sufficient QC girth tests through matrix products and derived
+submatrices~\cite{SM2021}. Our walk-based proof specializes the classical
+congruences and supplies the reduction from the lifted-product support to
+the original input matrix.
+
+Raveendran and Vasi\'c describe the product eight-cycle mechanism in
+hypergraph-product graphs~\cite{RV2021}. Zhang's thesis studies cyclic
+cancellation and cycle counting for lifted products under additional
+base-factor girth hypotheses~\cite{Zhang2024}. Raveendran, Declercq and
+Vasi\'c exhibit the eight-label cancellation directly for the same monomial
+LP family~\cite{RDV2025}. Okada and Kasai use a related coordinate-support
+argument and a forced eight-cycle in square-base hypergraph products with
+constrained CPM lifts~\cite{OK2026}. These works provide the closest
+mechanisms behind the proof below. Their stated settings and conclusions
+are distinguished from our entrywise equivalence in Table~\ref{tab:history}.
+
+The absorbing-set design perspective is established in classical coding
+theory by Wang, Dolecek, Zhang and Wesel~\cite{WDZW2011} and its cycle
+consistency matrix development~\cite{WDW2012}. McMillon, Beemer and Kelley
+give extremal absorbing-set bounds, including the relevant girth-eight
+degree-three lower bound~\cite{MBK2023}. Morris, Pllaha and Kelley develop
+the quantum absorbing-set framework and its decoder interpretation
+\cite{MPK2026}. Our consequences apply this framework to the characterized
+LP family. Abiad and Castriota's later spectral treatment counts cycles and
+absorbing configurations and bounds stopping sizes in a different
+QC-GHP/GB setting~\cite{AC2026}.
+The stopping bound also has a direct classical predecessor in Kelley,
+Sridhara, Xu and Rosenthal~\cite{KSXR2004}. Representation-dependent BP
+behavior predates our intervention: Rigby, Olivier and Jarvis study
+augmented checks~\cite{Rigby2019}, and Miao et al. study overcomplete
+quantum check matrices~\cite{Miao2022}. Earlier trapping-set dynamics,
+including saturation and limit cycles, are studied by Tomasoni, Bellini
+and Ferrari~\cite{TBF2014}; the quantum symmetry/failure connection is
+already present in Raveendran and Vasi\'c~\cite{RV2021}. Our update equations
+follow the soft-syndrome min-sum framework~\cite{Raveendran2023}, with the
+fixed arithmetic and parameters specified in the later reports.
+
+\begin{table}[p]
+\centering\small
+\begin{tabular}{P{.20\linewidth}P{.18\linewidth}rP{.37\linewidth}}
+\toprule
+Work & Date used & $\Delta$ years & Contribution and relationship \\
+\midrule
+Fossorier~\cite{Fossorier2004} & August 2004 & $-21.9$ & Classical QC cycle congruences; ingredients for the input-matrix tests. \\
+Wang et al.~\cite{WDZW2011} & May 31, 2011 & $-15.03$ & Absorbing-spectrum design and measured classical decoding gains. \\
+McMillon et al.~\cite{MBK2023} & March 31, 2021 & $-5.19$ & Early online publication of extremal absorbing-set bounds. \\
+Smarandache and Mitchell~\cite{SM2021} & May 7, 2021 & $-5.09$ & Classical necessary/sufficient QC girth conditions via matrix products. \\
+Raveendran--Vasi\'c~\cite{RV2021} & October 14, 2021 & $-4.65$ & Product eight-cycle and quantum trapping-set analysis. \\
+Zhang~\cite{Zhang2024} & March 27, 2024 & $-2.20$ & Thesis defense; LP cyclic cancellation with additional hypotheses. \\
+Raveendran et al.~\cite{RDV2025} & March 10, 2025 & $-1.25$ & Same-family LP cancellation and controlled base-matrix decoding comparisons. \\
+Morris et al.~\cite{MPK2026} & March 3, 2026 & $-0.27$ & Published quantum absorbing-set framework; earlier preprints precede this date. \\
+Okada--Kasai, v1~\cite{OK2026} & April 30, 2026 & $-0.11$ & Related square-base support argument and forced eight-cycle. \\
+Freij-Hollanti et al.~\cite{FHM2026} & June 10, 2026 & $0$ & Explicit sufficient-condition and decoding-properties question. \\
+Abiad--Castriota~\cite{AC2026} & July 15, 2026 & $+0.10$ & Related spectral enumeration and stopping-bound program. \\
+Okada--Kasai, v3~\cite{OK2026} & September 11, 2026 & $+0.25$ & Expanded finite-instance certificates in the square-base setting. \\
+This manuscript/artifact & October 22, 2026 & $+0.37$ & Exact Lean characterization, structural consequences and finite benchmark. \\
+\bottomrule
+\end{tabular}
+\caption{Signed chronology relative to June 10, 2026. A negative number
+means preceding the question. Day-resolved entries use elapsed days divided
+by $365.2425$; the August 2004 entry is month-resolved and rounded to one
+decimal. The present artifact is dated 134 days after the question.
+Dates identify the versions or publication milestones used, not dates of
+private discovery.}
+\label{tab:history}
+\end{table}
+
+The chronology separates earlier ingredients from an answer to the stated
+question. In particular, the roughly $21.9$ years between Fossorier's
+criterion and the question are not a claim that the full LP equivalence
+was already stated in 2004. The present answer assembles those methods
+into one exact input-matrix theorem with an explicit formal certificate.
+Measured instead to this manuscript, the March 2025 direct LP predecessor
+is 591 days ($1.62$ years) earlier, the April 2026 square-base predecessor
+is 175 days ($0.48$ years) earlier, and the July 2026 spectral study is
+99 days ($0.27$ years) earlier. The main answer here follows the published
+question by 134 days ($0.37$ years).
+
+\subsection{Later decoding-trajectory chronology and formal contributions}
+
+Table~\ref{tab:later-history} extends the chronology beyond the original
+manuscript. Every follow-up listed was recorded on October 23, 2026:
+135 days after the source question and one day after the original draft.
+The sequence is resolved by repository commits, not by assigning distinct
+calendar dates to work performed on the same day. The complete girth
+characterization is the earliest complete answer to that specific question
+known to us. For the follow-ups, the contribution column distinguishes
+concrete certificates and measurements from the established principles
+they instantiate.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{P{.19\linewidth}P{.36\linewidth}P{.36\linewidth}}
+\caption{Later milestones, all October 23, 2026 ($+135$ days from the
+question). Links identify complete Lean files and reports at immutable
+revision \texttt{c556173}. Predecessor dates appear in
+Table~\ref{tab:history} and the bibliography.}\label{tab:later-history}\\
+\toprule
+Milestone / commit & Contribution and relationship to earlier work & Evidence and complete Lean sources \\
+\midrule\endfirsthead
+\toprule
+Milestone / commit & Contribution and relationship to earlier work & Evidence and complete Lean sources \\
+\midrule\endhead
+\bottomrule\endfoot
+Logical structure and distance controls\newline\texttt{50ba916}, \texttt{feae8aa}, \texttt{e39a457}
+& Same local topology can have different logical roles. Exact distance audits identify a matched pair of $[[252,10,10]]$ codes; one million fresh paired errors distinguish their fixed-decoder recovery rates. Extends the design comparisons in~\cite{RDV2025} with explicit distance controls.
+& \laterlean{CyclicLogicalSix}{Logical/stabilizer certificate}. Exact distances and sampling statistics are computational, not general Lean theorems. \laterreport{DISTANCE-MATCHED}{Distance audit}; \laterreport{MILLION-PAIRED}{paired comparison}. \\
+Same-code representation intervention\newline\texttt{8cf355c}, \texttt{7d58083}, \texttt{8e6efb6}
+& Changes absorbing counts while preserving the full code; a check merger also preserves variable degrees, connectedness and girth eight. Fresh paired tests find deterioration. Instantiates known representation dependence~\cite{Rigby2019,Miao2022}; altered check degrees/routing prevent isolating absorbing count.
+& Feasibility and performance are written/computational results. Later \laterlean{CyclicMergedWitnesses}{concrete matrix-kernel equalities} check algebraic equivalence. \laterreport{DEGREE-PRESERVING}{Feasibility}; \laterreport{MERGED-MILLION}{million-error study}. \\
+Local message obstruction\newline\texttt{4156628}
+& Derives the merger's message identity, sign reversal/attenuation cases and local acceptance obstructions. Explains specific harmful updates under the unchanged decoder, rather than proposing a new decoder.
+& \laterlean{CyclicMergedMessages}{General message lemmas}; \laterlean{CyclicMergedWitnesses}{actual-code witnesses}. Local certificates do not establish the aggregate penalty. \laterreport{MERGED-MECHANISM}{Mechanism report}. \\
+Persistence and fresh holdout\newline\texttt{888beeb}
+& Freezes mechanisms, then tests one million fresh paired errors per code. Proves finite rejection tubes and synchronized-flip parity preservation; a pinned-check certificate covers about 13--14\% of syndrome failures. Relates to prior symmetry and min-sum trapping dynamics~\cite{RV2021,TBF2014}.
+& \laterlean{CyclicDecoderPersistence}{Interval/persistence theory}; \laterlean{CyclicDecoderParity}{parity lemma}; \laterlean{CyclicDecoderTubes}{four concrete tubes}. Finite-horizon rejection, not infinite trapping or a full aggregate explanation. \laterreport{LOOP-HOLDOUT}{Holdout report}. \\
+Complete trajectory comparisons\newline\texttt{888beeb}
+& Joins initialization, exact updates and first-match stopping for two retained fresh examples: original exact recovery at updates 65/86; merged rejection through update 100, with identical syndrome solution sets.
+& \laterlean{CyclicDecoderReachability}{Complete comparison theorems}, with imported data/proof modules. Lean checks the mathematical decoder; compiler execution and noise sampling remain implementation bridges. \\
+Entry, propagation and channel moments\newline\texttt{c556173}
+& Proves the initial divergence criterion, propagation locality and concrete possible-influence cones reaching all 756 message coordinates by update four. Checks soft-only and delayed-entry examples and an exact second-update sign reversal; formalizes finite Bernoulli parity moments.
+& \laterlean{CyclicDecoderEntryInitial}{Initial rule}; \laterlean{CyclicDecoderEntryCone}{cones}; \laterlean{CyclicDecoderEntryExamples}{complete entry examples}; \laterlean{CyclicDecoderEntryDelayed}{delayed activation}; \laterlean{CyclicDecoderEntryChannel}{channel moments}; \laterlean{CyclicDecoderEntryBias}{signed moments}. \laterreport{ENTRY-DYNAMICS}{Full report}. \\
+Independent entry confirmation\newline\texttt{c556173}
+& Another million fresh paired errors per code tests the initial-activity hypothesis. Soft-only entry partitions 451/985 and 571/1,210 net excess syndrome failures descriptively; baseline-hardness controls weaken the interaction.
+& Statistical/computational evidence, not a Lean FER theorem or causal mediation result. The full expectation-to-decoder bridge and aggregate failure explanation remain partial. \laterreport{ENTRY-DYNAMICS}{Protocol, results and controls}. \\
+\end{longtable}
+\endgroup
+
+The formalization uses Lean \texttt{4.36.0-rc1} and Mathlib revision
+\nolinkurl{5f7b4198d22a9c82e1c698a379334fe128095c82}. The original
+75-report girth audit and 29-report structural audit are separate from
+the later trajectory modules; helper declarations are not counted as
+independent research answers. Appendix~\ref{app:lean-source} and the online
+guide provide the complete code and reproducible checks. The original
+benchmark below remains its historical experiment; the later matched and
+same-code studies have distinct samples and are not pooled with it.
+
+These follow-ups make the source's decoding-properties program more
+concrete, but do not establish a universally superior objective, causation
+by absorbing-set count alone, or a general error-floor formula. Earlier
+representation and trapping results motivate the analysis; our specific
+contribution is the fixed-code intervention, audited observations and
+checked mathematical trajectories. The long calendar gaps to general
+principles are not durations for which those principles remained unsolved.
+
+\section{Construction and notation}\label{sec:model}
+
+Let $r\ge1$ and let $B=(B_{ij})\in(\Zr)^{m\times n}$, where $m,n\ge2$.
+Every entry represents the circulant permutation $P^{B_{ij}}$; exponent
+zero represents an identity block. There are no missing input blocks.
+Write $B^*$ for transposition followed by exponent negation. Expanding the
+block matrices
+\begin{equation}\label{eq:lp}
+ B_{\mathsf X}=[B\otimes I_n\mid I_m\otimes B^*],\qquad
+ B_{\mathsf Z}=[I_n\otimes B\mid B^*\otimes I_m]
+\end{equation}
+gives binary parity-check matrices $\HX,\HZ$ with
+$r(m^2+n^2)$ columns and $rmn$ rows. This is the source paper's
+Equation~(2.3)~\cite{FHM2026}, within the established lifted-product
+framework~\cite{PK2021,RDV2025}.
+
+Use checks $C(i,j,a)$ and variables $L(k,j,b)$, $R(i,\ell,b)$, with fibers
+$a,b\in\Zr$. Adjacency in $\GX$ is exactly
+\begin{align}
+ L(k,j,b)&\sim C(i,j,b+B_{ik}),\label{eq:left}\\
+ R(i,\ell,b)&\sim C(i,j,b-B_{\ell j}).\label{eq:right}
+\end{align}
+Left variables have degree $m$, right variables degree $n$, and checks
+degree $m+n$. Thus $m=n=3$ gives a $(3,6)$-biregular graph. Girth is the
+length of the shortest simple cycle; the explicit cycle below guarantees
+that the graphs considered here are not forests.
+
+Define the rectangle and hexagon voltages
+\begin{align}
+ \R(a,b;c,d)&=B_{ac}-B_{ad}+B_{bd}-B_{bc},\label{eq:rectangle}\\
+ \Q(a,b,c;d,e,f)&=B_{ad}-B_{ae}+B_{be}-B_{bf}+B_{cf}-B_{cd}.
+ \label{eq:hexagon}
+\end{align}
+All arithmetic is in $\Zr$. Direct cancellation gives
+\begin{equation}\label{eq:pair}
+ \Q(a,b,c;d,e,f)=\R(a,b;d,e)+\R(b,c;d,f).
+\end{equation}
+
+\section{The exact girth-eight characterization}\label{sec:main}
+
+\begin{theorem}[Rectangle-pair characterization]\label{thm:main}
+For the construction above, $g(\GX)=8$ if and only if both conditions hold:
+\begin{align}
+ &\R(a,b;c,d)\ne0
+ &&\text{for }a\ne b,\ c\ne d;\label{eq:cond4}\\
+ &\R(a,b;d,e)+\R(b,c;d,f)\ne0
+ &&\text{for pairwise distinct }a,b,c\text{ and }d,e,f.
+ \label{eq:cond6}
+\end{align}
+Equivalently, every eligible rectangle and every eligible hexagon voltage
+is nonzero. No connectedness, primality or normalization assumption is
+required.
+\end{theorem}
+
+The point of~\eqref{eq:cond6} is that nonzero individual rectangles do not
+prevent cancellation between two rectangles. The two conditions are tests
+on the original $m\times n$ matrix, including for the sparse product support
+of~\eqref{eq:lp}.
+
+\begin{lemma}[Four-cycle reduction]\label{lem:four}
+The graph $\GX$ contains a four-cycle if and only if an eligible rectangle
+voltage of $B$ vanishes.
+\end{lemma}
+\begin{proof}
+A four-cycle alternates between two variables and two checks. A variable
+and a neighboring projected check determine the variable fiber uniquely,
+and conversely a variable fiber determines the adjacent check fiber.
+Consequently distinct same-side vertices in this short cycle cannot have
+the same projection. Two left variables can share checks only when their
+second coordinates agree, yielding distinct row and column indices in
+$B$; closure is exactly~\eqref{eq:rectangle}. Two right variables give the
+transposed, negated criterion, which has the same zero set. A left and a
+right variable can share only the projected check at their common
+coordinate pair, and fiber uniqueness prevents them from sharing a second
+check. Thus a mixed four-cycle is impossible. Conversely, lifting a zero
+rectangle at any fixed unused coordinate produces four distinct vertices
+and hence a genuine four-cycle.
+\end{proof}
+
+\begin{lemma}[Six-cycle reduction]\label{lem:six}
+The graph $\GX$ contains a six-cycle if and only if an eligible hexagon
+voltage of $B$ vanishes.
+\end{lemma}
+\begin{proof}
+In a simple six-cycle each pair among its three variables shares a check,
+and each pair among its three checks shares a variable. Fiber uniqueness
+therefore forces three distinct projections on each side.
+
+The three projected checks form a triangle whose edges are labeled by
+the block type of the intervening variable. An $L$ edge preserves the
+check's second coordinate; an $R$ edge preserves its first coordinate.
+If both edge types occur, two edges share a type. Their coordinate
+equalities, combined with the third edge, identify two projected checks,
+a contradiction. Hence all three variables belong to the same block
+family. In the left family, a cycle can be written
+\[
+ L(d,j)\sim C(a,j)\sim L(e,j)\sim C(b,j)
+ \sim L(f,j)\sim C(c,j)\sim L(d,j).
+\]
+The fiber returns to its starting value exactly when
+$\Q(a,b,c;d,e,f)=0$. The right family gives the transposed, signed
+version of the same collection of tests. Conversely, distinct row and
+column triples and a zero hexagon voltage lift to a simple six-cycle.
+\end{proof}
+
+The short-cycle closure calculations are the corresponding instances of
+Fossorier's QC criterion~\cite{Fossorier2004}. The coordinate reduction
+is related to the support argument of Okada and Kasai~\cite{OK2026};
+here it yields an equivalence for arbitrary fully populated rectangular
+exponent matrices.
+
+\begin{lemma}[Uniform eight-cycle]\label{lem:eight}
+For every $B$ with $m,n\ge2$, the graph $\GX$ contains a simple eight-cycle.
+\end{lemma}
+\begin{proof}
+Choose $i_0\ne i_1$, $j_0\ne j_1$, and arbitrary $k,\ell$. The following
+vertices, listed in cycle order, satisfy~\eqref{eq:left}--\eqref{eq:right}:
+\[
+\begin{array}{ll}
+C(i_0,j_0,B_{i_0k}-B_{\ell j_0}), & L(k,j_0,-B_{\ell j_0}),\\
+C(i_1,j_0,B_{i_1k}-B_{\ell j_0}), & R(i_1,\ell,B_{i_1k}),\\
+C(i_1,j_1,B_{i_1k}-B_{\ell j_1}), & L(k,j_1,-B_{\ell j_1}),\\
+C(i_0,j_1,B_{i_0k}-B_{\ell j_1}), & R(i_0,\ell,B_{i_0k}).
+\end{array}
+\]
+Distinct selected rows and columns give four distinct checks, two distinct
+left variables and two distinct right variables. The block families are
+disjoint. Thus the cycle is simple, regardless of its fiber values.
+\end{proof}
+
+This is the known LP cancellation mechanism~\cite{RDV2025}, with explicit
+fibers and a separate simplicity check. Its product antecedents include
+\cite{RV2021,Zhang2024}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemmas~\ref{lem:four} and~\ref{lem:six} equate the two voltage conditions
+with absence of all four- and six-cycles. Bipartiteness excludes odd
+cycles. Lemma~\ref{lem:eight} provides an eight-cycle, so the absence of
+shorter cycles is equivalent to girth eight. Finally,
+\eqref{eq:pair} rewrites the hexagon condition using only rectangle sums.
+\end{proof}
+
+\begin{remark}[A useful failed shortcut]
+Over $\mathbb Z/3\mathbb Z$, the matrix
+$\left(\begin{smallmatrix}0&0&0\\0&1&2\\0&2&1\end{smallmatrix}\right)$
+has no zero eligible rectangle but does have a zero hexagon and a simple
+six-cycle. Lean verifies this obstruction. It refutes the rectangle-only
+shortcut; the source paper does not assert that shortcut.
+\end{remark}
+
+\section{Lean development and proof structure}\label{sec:lean}
+
+The formal development uses Lean 4.36.0-rc1 and Mathlib revision
+\nolinkurl{5f7b4198d22a9c82e1c698a379334fe128095c82}. The main girth
+library contains 75 audited theorem declarations. Separate consumers add
+three source-question corollaries, eight decoding declarations, three
+candidate certificates and 29 general structural declarations, for 118
+audited declarations in these five groups. These counts include supporting
+lemmas and certificates; they do not count 118 independent research results.
+The core and these four consumers occupy 2,064 source lines, including
+comments and module declarations. The additional checking consumer and
+prior-art comparisons are distributed as well.
+
+The short final corollary is an application of this development. The
+substantive work establishes the relationship between the expanded binary
+matrix, lifted graph, explicit cycles, voltage obstructions and finite-set
+counting arguments. This section exposes the principal interfaces and
+selected proofs. Appendix~\ref{app:lean-source} links the complete source
+at an immutable revision and provides reproduction commands. Every listing
+here is extracted from that source, with reversible TeX escapes for Unicode;
+\texttt{listings/excerpts.json} records its source file, line range and hash.
+A fragment is identified as such rather than presented as a standalone proof.
+
+\subsection{Principal theorem interfaces}\label{sec:lean-interfaces}
+
+In the girth library, $I,J$ are row and column types and $r:\mathbb N$.
+The assumptions \texttt{[Nontrivial I]} and \texttt{[Nontrivial J]} mean
+that each type has at least two distinct elements. For the finite coding
+interpretation, use finite $I,J$ and $r\ge1$. The Lean theorem itself is
+more general. Its graph is Mathlib's \texttt{SimpleGraph}, and
+\texttt{girth} is the native graph invariant. The first complete declaration
+states both directions for the actual binary parity-check matrix:
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\lstinputlisting[caption={The full expanded-matrix characterization and its final transfer proof.}]{listings/matrix-characterization.tex}
+\end{minipage}\par\medskip
+The rewriting step uses the proved equality between the voltage-model
+graph and \texttt{matrixTanner (hX B)}. The called theorem contains the
+cycle analysis; its proof is not replaced by that rewrite. To obtain the
+source question's rectangle-only formulation, use
+\texttt{baseHexagon\_eq\_rectangle\_add}. In particular, the sufficient
+condition is the following complete checked corollary:
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\lstinputlisting{listings/source-answer.tex}
+\end{minipage}\par\medskip
+
+For the structural results, let \texttt{E : V \(\to\) C \(\to\) Prop}
+be an arbitrary Tanner incidence relation, with decidable equality on
+both types and a finite check type $C$. The selected variable support
+\texttt{S : Finset V} is finite; the whole variable type need not be.
+\texttt{neighbors E v} contains all checks incident to $v$, and
+\texttt{selected E S c} contains the variables of $S$ incident to $c$.
+\texttt{Absorbing E S} explicitly requires nonemptiness and strictly more
+even than odd induced-degree neighbors at every selected variable.
+\texttt{Stopping E S} requires nonemptiness and at least two selected
+neighbors at every check touched by $S$.
+
+\texttt{EightCycleOn E S T} supplies four distinct variables and four
+distinct checks, their alternating incidences, and the equalities
+identifying their supports with $S,T$. Thus it records an explicit simple
+cyclic ordering. The following complete declaration characterizes all
+absorbing supports of size at most four:
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\lstinputlisting{listings/absorbing-characterization.tex}
+\end{minipage}\par\medskip
+Here \texttt{HasFourCycle} and \texttt{HasSixCycle} are explicit cycle
+predicates on \texttt{bipartiteBase E}; the earlier library relates them
+to native simple closed walks. The degree assumption is imposed only on
+the selected variables. The two implications invoke the separately proved
+\texttt{absorbing\_small\_cycle} and \texttt{cycle\_absorbing}, rather
+than postulating a classification of cycle supports.
+
+The stopping theorem has a different degree hypothesis: it accepts any
+lower bound $d\ge2$, with no upper bound on the size of $S$. Its complete
+signature is printed below; its proof continues in the linked source and
+is analyzed in Section~\ref{sec:lean-stopping}.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\lstinputlisting[caption={Signature of the general stopping-set theorem; the body is in the full source.}]{listings/stopping-statement.tex}
+\end{minipage}\par\medskip
+\texttt{stopping\_minimum\_six} specializes this result to degree three.
+The absorbing correspondence is strengthened from an existence statement
+to the explicit equivalence shown in Section~\ref{sec:lean-bijection}.
+
+\subsection{Proof dependency diagram}\label{sec:lean-dependencies}
+
+Figure~\ref{fig:lean-dependencies} records the mathematical dependencies
+behind the main interfaces. Each arrow means that the lower conclusion
+uses the results above it; routine helper lemmas and the import graph are
+omitted. In particular, the stopping bound is an independent general
+Tanner-graph argument, not a finite check on the selected modulus.
+
+\begin{figure}[p]
+\centering
+\small
+\newcommand{\proofbox}[2]{\fbox{\parbox{#1}{\centering #2}}}
+\begin{tabular}{ccc}
+\proofbox{.27\linewidth}{Four-cycle criterion\\\texttt{xGraph\_hasFourCycle\_iff}} &
+\proofbox{.27\linewidth}{Six-cycle criterion\\\texttt{xGraph\_hasSixCycle\_iff}} &
+\proofbox{.27\linewidth}{Native mixed eight-cycle\\and bipartite coloring} \\
+\multicolumn{3}{c}{$\Downarrow$} \\
+\multicolumn{3}{c}{\proofbox{.80\linewidth}{Exact voltage-graph girth criterion\\\texttt{xGraph\_girth\_characterization}}} \\
+\multicolumn{3}{c}{$\Downarrow$ + \texttt{xGraph\_eq\_matrixTanner}} \\
+\multicolumn{3}{c}{\proofbox{.80\linewidth}{Expanded binary-matrix criterion\\\texttt{matrixTanner\_hX\_girth\_characterization}}} \\
+\multicolumn{3}{c}{$\Downarrow$ + \texttt{baseHexagon\_eq\_rectangle\_add}} \\
+\multicolumn{3}{c}{\proofbox{.80\linewidth}{Rectangle-pair formulation of the source question}}
+\end{tabular}
+
+\vspace{1.4em}
+\begin{tabular}{cc}
+\proofbox{.42\linewidth}{No four-/six-cycles; variable degree three\\\texttt{absorbing\_even\_two}, \texttt{even\_check\_two}} &
+\proofbox{.42\linewidth}{Degree three; no four-cycles\\Explicit simple eight-cycle\\\texttt{cycle\_check\_two}} \\
+$\Downarrow$ & $\Downarrow$ \\
+\proofbox{.42\linewidth}{Absorbing support gives an eight-cycle\\\texttt{absorbing\_small\_cycle}} &
+\proofbox{.42\linewidth}{Eight-cycle support is absorbing\\\texttt{cycle\_absorbing}} \\
+\multicolumn{2}{c}{$\Downarrow$ + \texttt{cycle\_checks\_unique}} \\
+\multicolumn{2}{c}{\proofbox{.85\linewidth}{Support bijection and equal counts\\\texttt{absorbing\_cycle\_equiv}, \texttt{absorbing\_cycle\_count}}}
+\end{tabular}
+
+\vspace{1.4em}
+\begin{tabular}{c}
+\proofbox{.85\linewidth}{No four-/six-cycles; selected-variable degree at least $d\ge2$} \\
+$\Downarrow$ choose stopping witnesses; prove injectivity and disjointness \\
+\proofbox{.85\linewidth}{Two disjoint layers inside $S\setminus\{v\}$ have sizes at least $d$ and $d-1$} \\
+$\Downarrow$ \\
+\proofbox{.85\linewidth}{$|S|\ge 2d$: \texttt{stopping\_card\_ge\_twice\_degree}}
+\end{tabular}
+\caption{Dependencies of the girth characterization, absorbing-support
+bijection and stopping bound. The structural branches use generic Tanner
+incidence; application to our construction uses its girth and degree properties.}
+\label{fig:lean-dependencies}
+\end{figure}
+
+\subsection{Constructing and checking the eight-cycle}
+
+The upper bound on girth is constructive. The complete definition below
+specifies all eight lifted vertices and discharges each adjacency by
+unfolding the incidence relation and normalizing additive expressions.
+Its fibers are exactly the ones in Lemma~\ref{lem:eight}.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\lstinputlisting[basicstyle=\small\ttfamily]{listings/mixed-cycle-construction.tex}
+\end{minipage}\par\medskip
+Closure of a walk alone does not prove simplicity. The next complete
+proof uses distinct row and column choices to establish that the tail is
+a path, and then applies Mathlib's native cycle criterion:
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\lstinputlisting{listings/mixed-cycle-simple.tex}
+\end{minipage}\par\medskip
+The companion length theorem is by reflexivity. Together these establish
+a native simple cycle of length eight, not only an arithmetic cancellation
+or a closed walk that might revisit a vertex. The four-/six-cycle
+classification and bipartite coloring then give the matching lower bound.
+
+\subsection{The absorbing-support bijection}\label{sec:lean-bijection}
+
+The forward construction first proves that each selected degree-three
+variable has at least two even check neighbors. For $|S|\le4$, each such
+check has exactly two selected neighbors: a degree-four check would
+prevent a second even check by the four-cycle exclusion. Starting from
+one variable, two such checks give two distinct neighbors. A second check
+at one neighbor gives a fourth variable; equality with an earlier variable
+would create a four- or six-cycle. This constructs the required ordering.
+The converse checks the induced multiplicities of the cycle checks and
+verifies the even/odd inequality directly.
+
+For uniqueness, \texttt{cycle\_shared\_check} proves that a check meeting
+two selected cycle variables is a cycle check. A consecutive pair has a
+unique common check by four-cycle exclusion; an opposite pair would close
+a six-cycle. Hence \texttt{cycle\_checks\_exact} identifies the cycle's
+check support with the checks having at least two selected neighbors.
+This proves \texttt{cycle\_checks\_unique}.
+
+\texttt{UnorientedEightCycles E} is the subtype of variable/check support
+pairs equipped with an \texttt{EightCycleOn} certificate. Its cyclic
+ordering is existential data in a proposition, so choosing a different
+origin or direction does not create a new element. The target
+\texttt{FourAbsorbingSupports E} is the subtype of finite supports with
+cardinality four and the absorbing property. Here is the complete
+bijection construction, including both injectivity and surjectivity:
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\lstinputlisting[basicstyle=\small\ttfamily]{listings/absorbing-bijection.tex}
+\end{minipage}\par\medskip
+The function \texttt{f} forgets the check support. Its injectivity uses
+uniqueness of that support, while surjectivity uses the explicit forward
+cycle construction. \texttt{absorbing\_cycle\_count} transfers the
+equivalence to equality of cardinalities. Independently,
+\texttt{cycle\_native} constructs a native Mathlib simple closed walk of
+length eight from every cycle certificate. The formal representation is
+therefore connected to the graph semantics used in the girth theorem.
+
+\subsection{Stopping witnesses: disjointness and cardinality}\label{sec:lean-stopping}
+
+The stopping proof begins with $v\in S$ and a check $c_0$ of $v$.
+For every check $c$ of $v$, choose another selected variable $w(c)$.
+Put $a=w(c_0)$. For every check $c\ne c_0$ of $a$, choose another selected
+variable $z(c)$. Four-cycle exclusion makes each witness map injective
+and excludes $z(c)=v$. The difficult remaining collision is
+$z(c)=w(e)$. The following contiguous excerpt is the entire local proof
+excluding that collision; \texttt{hwE}, \texttt{hzE} record the chosen
+incidences, and \texttt{hwne}, \texttt{hzne} record distinctness from the
+respective parent variables.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\lstinputlisting[basicstyle=\small\ttfamily]{listings/stopping-disjointness.tex}
+\end{minipage}\par\medskip
+The intermediate equalities would create four-cycles; after excluding
+them, the final invocation exhibits the forbidden six-cycle. The proof
+then forms the two finite images, \texttt{first} and \texttt{second},
+proves they are disjoint, and places their union in
+\texttt{S.erase v}. These injectivity, disjointness and inclusion facts
+justify the final cardinality calculation, reproduced verbatim:
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\lstinputlisting{listings/stopping-count.tex}
+\end{minipage}\par\medskip
+Thus the arithmetic tactic \texttt{omega} finishes only after the graph
+argument has supplied the two disjoint layers. The calculation is
+$|S|-1\ge\deg(v)+\deg(a)-1\ge2d-1$, yielding $|S|\ge2d$.
+
+\subsection{Trust boundary and scope}
+
+All 118 audited declarations use only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. There are no admitted
+proofs or native evaluation axioms. Classical choice selects witnesses;
+Lean's kernel checks the proof terms produced by tactics such as
+\texttt{simp}, \texttt{abel} and \texttt{omega}. The source and logs
+separate the core girth audit from the four supplementary groups.
+
+The absorbing-support characterization, actual support bijection, count
+equality, minimum-size exclusion and general stopping inequality are
+Lean results. The elementary $(4,4)$ odd-check count, companion-stabilizer
+identification and conductance argument retain written proofs. The finite
+optimization and decoding statistics have computational audits rather than
+Lean proofs. Appendix~\ref{app:lean-source} makes the complete formal
+proofs and those evidence boundaries directly discoverable.
+
+\section{Consequences for degree-three decoding graphs}\label{sec:structure}
+
+Fix $m=n=3$ and assume the conditions of Theorem~\ref{thm:main}.
+For a variable set $S$, induced check degree means degree in the graph
+on $S\cup N(S)$, including every edge from a selected variable.
+
+\begin{definition}
+An $(a,b)$ \emph{absorbing set} is a nonempty set of $a$ variables whose induced
+graph has $b$ odd-degree checks, such that every selected variable has
+strictly more even-degree than odd-degree check neighbors. It is
+\emph{elementary} if every neighboring check has induced degree one or
+two. A \emph{stopping set} is a nonempty variable set with no neighboring
+check of induced degree one.
+\end{definition}
+
+These conventions agree with the source and quantum absorbing-set
+framework~\cite{FHM2026,MPK2026}. The size lower bound in the next result
+is consistent with the established extremal bounds of~\cite{MBK2023}.
+
+\begin{theorem}[Minimum absorbing sets]\label{thm:absorbing}
+In any variable-degree-three Tanner graph of girth eight, no absorbing set
+has fewer than four variables. Its four-variable absorbing sets are
+exactly the supports of simple eight-cycles, with one such cycle per
+support. All are elementary $(4,4)$ sets. Consequently their multiplicity
+equals the number of eight-cycles.
+\end{theorem}
+\begin{proof}
+A selected variable needs at least two even check neighbors. For at most
+three selected variables, each such check has degree two. No pair of
+variables can share two checks, as that would make a four-cycle. Sets
+of size one or two therefore fail absorption. A size-three set would
+need three pair checks forming a six-cycle, also excluded.
+
+Take the four variables of an eight-cycle. An additional edge from one
+of its checks to another selected variable creates a four-cycle. An
+outside check meeting two selected variables creates a four-cycle when
+they are consecutive, or a six-cycle when they are opposite. Thus the
+four cycle checks have induced degree two and the four remaining
+neighbors are distinct checks of degree one. Each variable has two even
+neighbors and one odd neighbor.
+
+Conversely, an absorbing set of four variables cannot meet a degree-four
+check: every other even check would share a pair with it and create a
+four-cycle, leaving each variable at most one even neighbor. Nor can it
+meet a degree-three check: each of that check's variables could then have
+at most one even neighbor, paired with the fourth variable. Hence all
+check degrees are at most two. Replace every degree-two check by an edge
+between its variables. The resulting normal graph is simple, triangle-free,
+has four vertices and minimum degree two. It is exactly a four-cycle.
+This also proves uniqueness of the corresponding Tanner eight-cycle.
+\end{proof}
+
+Lean proves the support characterization, exclusion of smaller nonempty
+absorbing sets, and a genuine equivalence between four-variable absorbing
+supports and unoriented eight-cycles. A cycle is represented by its variable
+and check supports with an explicit simple cyclic ordering; rotations and
+reversals are not counted separately. The development constructs a native
+Mathlib simple closed walk of length eight from each certificate and proves
+that the variable support uniquely determines the check support. The
+$4$ odd-check count in the elementary $(4,4)$ description is established
+by the written incidence argument above.
+
+The conclusion is a sharp threshold, not removal of absorbing sets:
+Lemma~\ref{lem:eight} makes four-variable sets unavoidable in this model.
+It converts the next design objective into eight-cycle minimization.
+
+\begin{proposition}[Stopping size and a sharp example]\label{prop:stopping}
+A Tanner graph of girth at least eight and minimum variable degree
+$d\ge2$ has stopping-set size at least $2d$. For the normalized
+$3\times3$ constructions here, this bound is attained at six.
+\end{proposition}
+\begin{proof}
+Choose a variable $v$ in a stopping set and $d$ of its check neighbors.
+Each check needs a second selected variable. These $d$ witnesses are
+distinct, since a coincidence creates a four-cycle. Choose one witness
+$a$. At least $d-1$ other checks of $a$ each need another selected
+variable. The new witnesses are distinct and cannot equal $v$ by the
+four-cycle exclusion; none can be a different first-level witness by
+the six-cycle exclusion. There are at least $1+d+(d-1)=2d$ variables.
+
+If the first row and column of $B$ vanish, select
+\begin{equation}\label{eq:sixset}
+ S_6=\{L(0,j,0):0\le j<3\}\cup\{R(i,0,0):0\le i<3\}.
+\end{equation}
+Exactly the nine checks $C(i,j,0)$ meet this set, each twice.
+It is a stopping set of size six and has zero syndrome.
+\end{proof}
+
+The general inequality is checked by
+\texttt{stopping\_card\_ge\_twice\_degree}; its hypotheses explicitly
+exclude four- and six-cycles, require a nonempty stopping set, and impose
+the degree lower bound only on its selected variables. The corollary
+\texttt{stopping\_minimum\_six} specializes it to degree three.
+
+The same support is a row of $\HZ$, indexed by $(0,0)$ and fiber zero.
+It represents a stabilizer, so this fact does not assign quantum logical
+distance six. For the binary classical kernel of $\HX$, the stopping
+lower bound and~\eqref{eq:sixset} do give minimum nonzero weight six.
+Lean checks the concrete induced-degree profile over $\mathbb Z/7\mathbb Z$.
+
+\begin{proposition}[Small-error syndrome bounds]\label{prop:syndrome}
+In a four-cycle-free Tanner graph, errors at two distinct variables
+$v,w$ produce at least $\deg(v)+\deg(w)-2$ odd checks. In degree three
+and girth at least eight, one, two and three errors expose at least
+three, four and five degree-one checks, respectively.
+\end{proposition}
+\begin{proof}
+Distinct variables share at most one check. The two-error syndrome is
+$N(v)\mathbin{\triangle}N(w)$, proving the first assertion; this argument
+is formalized in Lean. For $S$ with $a\le3$ variables, the induced
+incidence graph is a forest, since any cycle would have length at most
+six. If $E=\sum_{v\in S}\deg(v)$ and there are $c\ge1$ components,
+then $|N(S)|=E-a+c\ge E-a+1$. If $t$ checks have degree one,
+$E\ge t+2(|N(S)|-t)$, whence $t\ge E-2a+2$. Set $E=3a$.
+\end{proof}
+
+These are graph and syndrome statements. Failure-inducing sets also depend
+on decoder dynamics, as emphasized by~\cite{RV2021,MPK2026}. Section
+\ref{sec:decoding} tests that distinction directly.
+
+\section{Connectivity and a limitation on expansion}\label{sec:expansion}
+
+Girth eight alone does not ensure connectedness. For example, doubling
+every exponent of the modulus-seven matrix below and working modulo
+fourteen yields two components, because every edge preserves fiber parity.
+Direct BFS gives two components of 189 vertices each.
+
+\begin{theorem}[Connected girth eight with vanishing conductance]
+Let $r=7k$, $k\ge1$, and interpret the fixed integer matrix
+\begin{equation}\label{eq:baseline}
+ B_0=\begin{pmatrix}0&0&0\\0&1&2\\0&3&6\end{pmatrix}
+\end{equation}
+modulo $r$. The corresponding graphs are connected and have girth eight.
+For $k\ge2$, their edge conductance satisfies
+\begin{equation}\label{eq:conductance}
+ \phi(\GX)\le\frac{4}{3\lfloor r/2\rfloor}\longrightarrow0.
+\end{equation}
+\end{theorem}
+\begin{proof}
+All eligible rectangle and hexagon sums for $B_0$ are nonzero modulo seven,
+as checked by Lean in the modulus-seven case. If any vanished modulo
+$7k$, it would vanish modulo seven. Theorem~\ref{thm:main} thus gives
+girth eight for every $k$. The upper-left rectangle has voltage one, which
+generates the whole cyclic group. The source's connectivity criterion
+(Theorem~3.6 of~\cite{FHM2026}) therefore gives connectedness.
+
+Let $S$ contain all vertex types with fibers
+$0,\ldots,\lfloor r/2\rfloor-1$. Define
+\[
+ \phi(\GX)=\min_{\varnothing\ne T\ne V}
+ \frac{|\partial T|}{\min(\vol(T),\vol(V\setminus T))}.
+\]
+There are nine degree-six checks and eighteen degree-three variables
+per fiber, or 108 units of volume. For $k\ge2$, both fiber arcs have
+length at least seven. Each matching of displacement $\epsilon$, where
+$|\epsilon|\le6$, crosses the cut in exactly $2|\epsilon|$ edges.
+The sum of the entries of $B_0$ is 12; each appears in three left and
+three right edge types. Thus $|\partial S|=2\cdot6\cdot12=144$, and
+the smaller volume is $108\lfloor r/2\rfloor$. This proves
+\eqref{eq:conductance}.
+\end{proof}
+
+The cuts at $r=14,28,56$ have conductance ratios $0.190476$, $0.095238$
+and $0.047619$, respectively, confirmed by direct enumeration. These
+are upper bounds from specified cuts. They show that the girth criterion
+alone cannot provide a uniform expansion guarantee. Expansion remains
+a separate design objective, as in the source's hierarchy~\cite{FHM2026}
+and the related spectral program~\cite{AC2026}.
+
+\section{Exhaustive finite optimization}\label{sec:optimization}
+
+Fix lift size $r=14$ and normalize the first row and column to zero:
+\begin{equation}\label{eq:normalized}
+ B(a,b,c,d)=\begin{pmatrix}0&0&0\\0&a&b\\0&c&d\end{pmatrix}.
+\end{equation}
+Girth eight forces each interior entry to be nonzero, leaving
+$13^4=28,561$ candidates. Applying the exact rectangle/hexagon tests
+and the connectivity condition $\gcd(14,a,b,c,d)=1$ leaves 10,368 bases.
+In this normalized model the four interior exponents generate the
+cycle-voltage subgroup, which explains the gcd test.
+
+The search partitions these bases into 25 orbits under row/column
+permutations, normalization, multiplication by units modulo fourteen,
+and transposition. For the gauge change $B'_{ij}=B_{ij}+u_i+v_j$, the
+graph isomorphism shifts fibers of $C(i,j)$ by $u_i-v_j$, of $L(k,j)$
+by $-v_k-v_j$, and of $R(i,\ell)$ by $u_i+u_\ell$. Transposition
+exchanges block families, swaps check coordinates and negates fibers.
+These identities justify counting a representative of every orbit.
+The number 25 refers to this explicit symmetry group, rather than an
+assertion that no further graph isomorphisms exist.
+
+Each representative is checked for connectedness by BFS. Eight-cycle
+counts are computed both by check-projection enumeration with four
+distinct variable labels and by an independent depth-eight traversal
+of the Tanner graph. The validation script compares both algorithms
+on all 25 representatives. It also checks explicit graph bijections
+for each symmetry type and repeats the search partition.
+
+\begin{proposition}[Computed fixed-size optimum]\label{prop:optimum}
+In the normalized connected girth-eight search at $r=14$, the minimum
+number of four-variable absorbing sets is 2,520. Exactly 1,728 bases
+attain it, forming four orbits under the stated symmetries.
+\end{proposition}
+
+Proposition~\ref{prop:optimum} is established by exhaustive finite
+computation; it is not a Lean optimality theorem. The four representative
+interiors are
+\[
+ (1,2,4,11),\quad(1,3,6,10),\quad(1,3,7,4),\quad(1,4,6,2).
+\]
+The first and third encode eight logical qubits. The second and fourth
+preserve the baseline's ten and are the primary rate-matched candidates:
+\begin{equation}\label{eq:candidates}
+ B_2=\begin{pmatrix}0&0&0\\0&1&3\\0&6&10\end{pmatrix},\qquad
+ B_4=\begin{pmatrix}0&0&0\\0&1&4\\0&6&2\end{pmatrix}.
+\end{equation}
+For both, $\rank(\HX)=\rank(\HZ)=121$ and
+$K=252-121-121=10$, by exact binary elimination. Lean independently
+verifies their girth eight. Their count is 20\% below the baseline's
+3,150 and $4.76\%$ below the previous candidate
+$B(1,2,3,8)$ with 2,646. Equal length and dimension do not imply
+equal quantum distance.
+
+\section{Measured decoding performance}\label{sec:decoding}
+
+\subsection{Protocol and independent checks}
+We use syndrome normalized min-sum with a flooding schedule,
+normalization $\alpha=0.8$, at most 100 iterations and message saturation
+at absolute LLR 50. The prior is $\log((1-p)/p)$. The implementation
+uses fixed-point messages with twenty fractional bits, rounds
+normalization magnitudes to the nearest integer with ties up, assigns
+positive sign to zero messages and hard bit zero to a zero posterior.
+It halts at the first syndrome match, including the initial zero estimate.
+There is no post-processing or per-design tuning. The syndrome min-sum
+method and LP simulation framework have prior treatments in
+\cite{Raveendran2022,Raveendran2023}; our fixed implementation is
+specified to make this comparison reproducible.
+
+Errors are independent Bernoulli($p$) in one Pauli sector, with perfect
+syndrome measurements. The decoder receives the syndrome and prior.
+The true error and $\HZ$ are used only afterward for scoring. If
+$\hat e$ is the correction, recovery succeeds exactly when
+\begin{equation}\label{eq:success}
+ e+\hat e\in\row_{\Ftwo}(\HZ).
+\end{equation}
+Thus nonzero stabilizer residuals count as success; syndrome mismatch
+or a nonstabilizer residual counts as failed recovery. This is the
+standard distinction between exact recovery, degeneracy and logical
+miscorrection~\cite{MPK2026}. The experiment is a one-sector
+code-capacity comparison, not a circuit-level or depolarizing-channel
+benchmark.
+
+An independent Python implementation evaluates the direct extrinsic
+message equations and matches the C++ engine on 128 small cases,
+including an exact repetition-code oracle. Every primary code is checked
+on all single-qubit errors, zero error, an injected stabilizer and a
+constructed zero-syndrome logical operator. These checks distinguish
+the two cases in~\eqref{eq:success}. All CSS row-pair orthogonality
+relations and GF(2) ranks are checked independently.
+
+An exploratory experiment used 10,000 shared errors at each of five
+probabilities with seed 20261022. The confirmation uses a new seed,
+20261023, and 100,000 independent errors at each of
+$p=0.01,0.02,0.04$. At each probability all four rate-matched codes
+receive the same error patterns. The confirmation therefore comprises
+300,000 independent patterns and 1.2 million decoder runs. Both
+rate-preserving structural minima were retained; selection did not use
+the confirmation outcomes.
+
+\subsection{Results}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Code & $(4,4)$ sets & $p=1\%$ & $p=2\%$ & $p=4\%$ \\
+\midrule
+$B_0=B(1,2,3,6)$ & 3,150 & 0.033\% & 0.369\% & 4.385\% \\
+$B(1,2,3,8)$ & 2,646 & 0.031\% & 0.278\% & 2.750\% \\
+$B_2=B(1,3,6,10)$ & 2,520 & 0.036\% & 0.251\% & 2.523\% \\
+$B_4=B(1,4,6,2)$ & 2,520 & 0.035\% & 0.278\% & 2.607\% \\
+\bottomrule
+\end{tabular}
+\caption{Recovery failure rates, 100,000 trials per cell. Every code
+has 252 physical qubits, ten logical qubits, connectedness and girth eight;
+quantum distance is not matched (Section~\ref{sec:logical-census}).}
+\label{tab:decoding}
+\end{table}
+
+At $p=4\%$, $B_2$ has approximately $42.46\%$ fewer failed recoveries
+than $B_0$. Wilson 95\% marginal intervals are
+$[4.260\%,4.514\%]$ and $[2.428\%,2.622\%]$, respectively.
+Using the shared errors, the paired difference is $-1.862$ percentage
+points, with approximate pointwise 95\% interval
+$[-2.011,-1.713]$. At $p=2\%$, it is $-0.118$ points with interval
+$[-0.166,-0.070]$. At $p=1\%$ there are only 33 baseline and 36
+$B_2$ failures; the paired interval includes zero, so this experiment
+does not establish improvement there.
+
+The two minima are not clearly distinguished: at $p=4\%$ their paired
+difference is $-0.084$ points, with interval $[-0.208,+0.040]$.
+Intervals are pointwise and not corrected for multiple comparisons.
+We infer neither an asymptotic threshold nor a low-noise error-floor
+law from these measurements.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Code & Syndrome mismatch & Matched logical failure & Stabilizer successes\textsuperscript{*} \\
+\midrule
+$B_0$ & 2,981 & 1,404 & 5,834 \\
+$B(1,2,3,8)$ & 2,714 & 36 & 5,849 \\
+$B_2$ & 2,503 & 20 & 6,005 \\
+$B_4$ & 2,565 & 42 & 6,031 \\
+\bottomrule
+\end{tabular}
+\caption{Outcome decomposition at $p=4\%$, per 100,000 trials.
+\textsuperscript{*}Successful nonzero stabilizer residuals, in addition
+to exact error recovery.}
+\label{tab:outcomes}
+\end{table}
+
+The improvement includes a large reduction in logical miscorrections.
+Mean iterations, counting failures at the limit, decrease from 9.689
+for $B_0$ to 8.857 for $B_2$. Absorbing-set count is a structural
+selection objective; the exponent changes also affect algebraic and
+other graph properties. The census in Section~\ref{sec:logical-census} gives baseline distance six
+and distance at least eight for the other codes. Thus length and rate
+matching must not be read as distance matching. The experiment establishes an outcome for these codes,
+channel and decoder, not an isolated causal effect of absorbing-set count
+or a universal objective ranking.
+
+\subsection{Exhaustive targeted errors and the earlier design framework}
+We additionally decode every exact four-variable absorbing support,
+with no other erroneous variables, at each of $p=0.01,0.02,0.04$.
+Every support is checked directly for its $(4,4)$ profile. The baseline
+fails on 378 of 3,150 supports, or $12\%$, always through a matched
+nonstabilizer residual. The previous best and both minima succeed on
+every support tested. Thus an absorbing support is not automatically
+failure-inducing for this min-sum decoder.
+
+All failing baseline supports are mixed. Their residuals have weight
+six in 294 cases and weight eight in 84 cases. Explicit support
+witnesses are checked for zero syndrome and exclusion from
+$\row(\HZ)$. The weight-six witness bounds the baseline's distance
+in the tested Pauli sector by six. The exhaustive census below sharpens the baseline distance to six and
+proves a lower bound of eight for each other code; it does not assign an
+exact optimized distance. Under Bernoulli noise, these disjoint exact supports
+contribute $378p^4(1-p)^{248}$ to the baseline's failure probability;
+they are one error subclass, not an estimate of the full failure rate.
+
+Raveendran, Declercq and Vasi\'c already demonstrate that different
+base matrices can produce different decoding performance at equal
+length, rate and girth eight~\cite[Sec.~V-A, Eq.~(92), Fig.~1]{RDV2025}.
+Their comparison uses 600-qubit codes and BP+OSD-10. Our baseline
+also satisfies their column-partition pattern $c_0+c_2=2c_1$ modulo
+fourteen; the previous best and both minima avoid every corresponding
+three-column or three-row relation. This links our example to their
+low-weight-logical design framework without assigning an optimized
+distance or claiming a new decoder. The finite optimum and the
+specified min-sum benchmark are the concrete contributions of this study.
+
+\subsection{Low-weight logical census and a limit of local topology}\label{sec:logical-census}
+
+The source's conclusion specifically asks how row/column constraints
+producing low-weight logical operators translate into Tanner-graph
+properties~\cite{FHM2026,RDV2025}. We address a finite part of that question
+using the same four benchmark codes, with no new noise or decoder settings.
+For each Pauli sector, distinct nonzero column syndromes and distinct
+unordered-pair syndromes exclude kernel words of weights two and four.
+Odd column degree three excludes all odd-weight kernel words. These checks
+exclude every nonzero kernel word below weight six.
+
+We enumerate all $\binom{252}{3}=2{,}635{,}500$ column triples per sector,
+sort by exact syndrome, and join equal-syndrome triples. Lower-weight
+exclusion guarantees disjointness of distinct triples in a bucket.
+Every weight-six kernel support has exactly ten unordered $3+3$
+partitions. Each resulting support is tested against the full companion
+stabilizer row span. Both sectors give the following identical counts:
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrl}
+\toprule
+Code & Weight-six stabilizers & Weight-six logical supports & Quantum distance \\
+\midrule
+$B_0$ & 126 & 14 & $6$ \\
+$B(1,2,3,8)$ & 126 & 0 & $\geq8$ \\
+$B_2$ & 126 & 0 & $\geq8$ \\
+$B_4$ & 126 & 0 & $\geq8$ \\
+\bottomrule
+\end{tabular}
+\caption{Exhaustive finite census, per Pauli sector. A lower bound of eight
+is not an assertion of exact distance eight.}
+\label{tab:logical-six}
+\end{table}
+
+This identifies a material confound in the interpretation of
+Table~\ref{tab:decoding}: the better-performing codes also exclude the
+baseline's minimum-weight logical class. The experiment cannot separate
+that algebraic change from the absorbing-count reduction. The census
+supports a specific design check---exclude low-weight nonstabilizer kernel
+supports---but does not prove that this check alone predicts the measured
+failure rates.
+
+There is a concrete limit to a purely local graph description. With the
+artifact's zero-based column indexing, the baseline support
+$\{28,56,84,126,184,244\}$ has zero syndrome and is not a stabilizer.
+The support $\{0,14,28,126,168,210\}$ is a companion stabilizer row.
+Both induced Tanner subgraphs consist of six variables and nine
+checks of degree two; contracting the checks gives $K_{3,3}$ in both
+cases. Thus their local unlabeled topology agrees, while their quantum
+roles differ. A test using only that topology cannot distinguish these
+two supports; the global companion row space is essential.
+
+The supplementary Lean file \texttt{CyclicLogicalSix.lean} checks the
+actual circulant expansion, both local adjacency certificates and a dual
+linear functional that annihilates every companion row but evaluates to
+one on the logical support. Linearity proves nonmembership in the entire
+stabilizer span. Its ten audited theorem declarations are supplied in the
+source bundle. The exhaustive distance lower bounds and census remain
+finite computational evidence; they are not formalized by this small
+certificate. The historical frozen revision linked in Appendix~A covers
+the earlier girth/structural development; this new certificate is included
+in the updated bundle.
+
+The partition mechanism and low-weight-logical design motivation are due
+to Raveendran, Declercq and Vasi\'c~\cite{RDV2025}. Our finite census and
+checked same-topology/different-role example apply that research direction
+to these benchmark instances; no priority for the general mechanism is
+claimed.
+
+\section{Reproducibility and remaining scope}\label{sec:artifact}
+
+The companion artifact is organized under
+\texttt{formalization/cyclic-lifts} in the anonymous project repository
+\url{https://github.com/alectionary/vibe-math}. The manuscript package
+contains a snapshot of all Lean sources, the pinned Lake configuration,
+experiment programs, JSON results, encoded paired outcomes and validation
+scripts needed for this paper. Its manifest records SHA-256 hashes;
+the snapshot does not depend on a moving branch or unpublished working
+tree. Build instructions are included with the package.
+
+The library and consumers verify the main theorem and concrete
+certificates using the pinned Lean/Mathlib environment. The standard-library
+Python search and C++17 decoder reproduce the finite experiments.
+The statistical audit reconstructs counts and paired comparisons from
+stored per-trial flags. No physical experiments were performed.
+
+The precise girth-condition question is settled by
+Theorem~\ref{thm:main}. Its decoding-properties continuation receives
+three partial answers: structural consequences, a counterexample
+to uniform expansion from girth alone, and an optimized finite code with
+a measured recovery improvement at the specified noise levels. These results
+do not complete the source's broader decoding-properties program. A general classification across
+arbitrary degrees, exact optimized quantum distances above the new lower
+bound, optimization over
+lift sizes, and comparisons across decoders and noisy measurement models
+remain separate tasks. The absorbing-support bijection and stopping lower bound are now
+Lean-checked general theorems. The elementary odd-check count, the
+companion-stabilizer identification and conductance argument remain
+available for further formalization.
+
+\paragraph{Acknowledgments and research provenance.}
+The question is credited to Ragnar Freij-Hollanti, Kirsten D. Morris and
+Patricija \v Sapokait\.{e}; their structural program guided the choice of
+targets. The predecessor contributions credited in Section~\ref{sec:history}
+guided the proof comparison and interpretation of decoding outcomes.
+OpenAI Codex was used for literature discovery, mathematical exploration,
+Lean development, experiment implementation and manuscript drafting.
+
+\appendix
+\section{Complete Lean proof and reproduction guide}\label{app:lean-source}
+
+The PDF prints selected declarations and substantive excerpts; the full
+formal proof, including every helper lemma, is available online. The
+following immutable directory link identifies the exact Lean source used
+for the listings and the 118-declaration audit:
+\begin{center}
+\href{https://github.com/alectionary/vibe-math/tree/5dbda826fb9d385cf5528694f6908d28bc94054d/formalization/dyadic-rank}{\textbf{Browse the complete Lean proof at the frozen source revision}}
+\end{center}
+\noindent Source revision:
+\nolinkurl{5dbda826fb9d385cf5528694f6908d28bc94054d}.
+The links in Table~\ref{tab:source-guide} point to that revision. They
+identify complete source files, not only the extracts printed here.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{P{.38\linewidth}P{.55\linewidth}}
+\toprule
+Complete source file & Contents and role \\
+\midrule
+\href{https://github.com/alectionary/vibe-math/blob/5dbda826fb9d385cf5528694f6908d28bc94054d/formalization/dyadic-rank/CyclicLift/Basic.lean}{\texttt{CyclicLift/Basic.lean}} & Voltage lifts, four-cycle predicates and native graph foundations. \\
+\href{https://github.com/alectionary/vibe-math/blob/5dbda826fb9d385cf5528694f6908d28bc94054d/formalization/dyadic-rank/CyclicLift/Bipartite.lean}{\texttt{CyclicLift/Bipartite.lean}} & Tanner incidence, bipartite coloring and short-cycle reduction. \\
+\href{https://github.com/alectionary/vibe-math/blob/5dbda826fb9d385cf5528694f6908d28bc94054d/formalization/dyadic-rank/CyclicLift/LiftedProduct.lean}{\texttt{CyclicLift/LiftedProduct.lean}} & Product support, explicit binary $H_{\mathsf X}$ and equality with its Tanner graph. \\
+\href{https://github.com/alectionary/vibe-math/blob/5dbda826fb9d385cf5528694f6908d28bc94054d/formalization/dyadic-rank/CyclicLift/SixCharacterization.lean}{\texttt{CyclicLift/}\newline\texttt{SixCharacterization.lean}} & Necessity and sufficiency of the hexagon obstruction; supported by \texttt{ShortCycles.lean}. \\
+\href{https://github.com/alectionary/vibe-math/blob/5dbda826fb9d385cf5528694f6908d28bc94054d/formalization/dyadic-rank/CyclicLift/GirthCharacterization.lean}{\texttt{CyclicLift/}\newline\texttt{GirthCharacterization.lean}} & Constructive eight-cycle, full girth equivalence and rectangle-pair translation. \\
+\href{https://github.com/alectionary/vibe-math/blob/5dbda826fb9d385cf5528694f6908d28bc94054d/formalization/dyadic-rank/CyclicStructure.lean}{\texttt{CyclicStructure.lean}} & All 651 lines of the general structural development: induced degrees, absorbing-support bijection and stopping bound. \\
+\href{https://github.com/alectionary/vibe-math/blob/5dbda826fb9d385cf5528694f6908d28bc94054d/formalization/dyadic-rank/CyclicSourceQuestion.lean}{\texttt{CyclicSourceQuestion.lean}} & Public source-question corollaries. \\
+\href{https://github.com/alectionary/vibe-math/blob/5dbda826fb9d385cf5528694f6908d28bc94054d/formalization/dyadic-rank/CyclicDecoding.lean}{\texttt{CyclicDecoding.lean}} & General two-error bound and concrete induced-degree certificates. \\
+\href{https://github.com/alectionary/vibe-math/blob/5dbda826fb9d385cf5528694f6908d28bc94054d/formalization/dyadic-rank/CyclicOptimized.lean}{\texttt{CyclicOptimized.lean}} & Girth certificates for the selected finite candidates. \\
+\bottomrule
+\end{tabular}
+\caption{Clickable roadmap to the complete formalization. Other library
+modules and the checking consumer are present in the linked directory.}
+\label{tab:source-guide}
+\end{table}
+
+For an offline copy, download the
+\href{https://github.com/alectionary/vibe-math/raw/refs/heads/master/formalization/cyclic-lifts/paper/cyclic-lift-girth-eight-source.zip}{\textbf{complete manuscript and Lean/code/data source bundle}}.
+This stable download address tracks the current manuscript draft; the
+bundle's \texttt{source-manifest.json} and
+\texttt{artifact/MANIFEST\_SHA256.json} identify its precise file contents.
+It includes the full Lean sources, the pinned toolchain and dependency
+manifest, source listings, axiom logs, experiments, results and validators.
+No dependency binaries are bundled. An additional
+\href{https://github.com/alectionary/vibe-math/blob/master/formalization/cyclic-lifts/paper/LEAN-PROOF-GUIDE.md}{\textbf{online proof guide}}
+provides the same entry points.
+
+After extracting the source bundle, enter
+\texttt{artifact/formalization/dyadic-rank} and run:
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[basicstyle=\small\ttfamily]
+lake -f lakefile-cyclic.toml exe cache get
+lake -f lakefile-cyclic.toml build CyclicLift
+lake -f lakefile-cyclic.toml env lean CyclicChecks.lean
+lake -f lakefile-cyclic.toml env lean CyclicSourceQuestion.lean
+lake -f lakefile-cyclic.toml env lean CyclicDecoding.lean
+lake -f lakefile-cyclic.toml env lean CyclicOptimized.lean
+lake -f lakefile-cyclic.toml env lean CyclicStructure.lean
+\end{lstlisting}
+\end{minipage}\par\medskip
+The explicit \texttt{CyclicLift} build target avoids building an unrelated
+library named in the inherited alternate configuration. The five consumers
+emit the 75, 3, 8, 3 and 29 axiom reports respectively. From the
+\texttt{artifact} root, \texttt{python3 scripts/validate\_cyclic\_structure.py
+--recheck-lean} repeats the structural kernel check and checks exact audit
+coverage and source hashes. The package README gives the computational
+audit commands separately.
+
+\subsection{Complete later trajectory sources}
+The chronology's later Lean links use the immutable follow-up revision
+\nolinkurl{c5561734e1b91c55911703ef4930f6e718624453}.
+The \href{https://github.com/alectionary/vibe-math/blob/master/formalization/cyclic-lifts/paper/LEAN-PROOF-GUIDE.md}{online proof guide}
+lists every principal trajectory module, its role and reproduction commands.
+The refreshed bundle includes all imported local sources, including generated
+reachability data and concrete proof modules. Its
+\texttt{scripts/check\_cyclic\_paper\_followups.py} builds local imports in
+dependency order before checking the merger, persistence, full trajectory
+and entry audit consumers. Historical build/axiom logs accompany the sources.
+These supplements do not alter the original 118-report audit or turn the
+statistical experiments into Lean probability-of-failure theorems.
+
+\begin{thebibliography}{99}
+\bibitem{FHM2026}
+R. Freij-Hollanti, K. D. Morris and P. \v Sapokait\.{e},
+\emph{Graphical Analysis of Lifted Product Code Constructions},
+arXiv:2606.11987v1, June 10, 2026.
+\url{https://arxiv.org/abs/2606.11987v1}.
+
+\bibitem{Fossorier2004}
+M. P. C. Fossorier,
+\emph{Quasi-Cyclic Low-Density Parity-Check Codes From Circulant Permutation Matrices},
+IEEE Transactions on Information Theory \textbf{50}(8), 1788--1793, 2004.
+\href{https://doi.org/10.1109/TIT.2004.831841}{doi:10.1109/TIT.2004.831841}.
+
+\bibitem{SM2021}
+R. Smarandache and D. G. M. Mitchell,
+\emph{Necessary and Sufficient Girth Conditions for Tanner Graphs of Quasi-Cyclic LDPC Codes},
+arXiv:2105.03462v1, May 7, 2021.
+\url{https://arxiv.org/abs/2105.03462v1}.
+
+\bibitem{RV2021}
+N. Raveendran and B. Vasi\'c,
+\emph{Trapping Sets of Quantum LDPC Codes}, Quantum \textbf{5}, 562, October 14, 2021.
+\href{https://doi.org/10.22331/q-2021-10-14-562}{doi:10.22331/q-2021-10-14-562}.
+
+\bibitem{Zhang2024}
+B. Zhang, \emph{On the Left-Right Lifted Product Quantum LDPC Code},
+Master's thesis, Duke University, defended March 27, 2024, Section 3.3, Theorem 5.
+\url{https://dukespace.lib.duke.edu/server/api/core/bitstreams/8f596ec8-b362-43da-bf61-f8c26f0c5edc/content}.
+
+\bibitem{RDV2025}
+N. Raveendran, D. Declercq and B. Vasi\'c,
+\emph{On the Minimum Distances of Finite-Length Lifted Product Quantum LDPC Codes},
+arXiv:2503.07567v1, March 10, 2025.
+\url{https://arxiv.org/abs/2503.07567v1}.
+
+\bibitem{OK2026}
+K. Okada and K. Kasai,
+\emph{High-Girth Regular Quantum LDPC Codes from Square-Base Hypergraph Products via CPM Lifts},
+arXiv:2604.27817; v1 April 30, 2026; v3 September 11, 2026.
+\url{https://arxiv.org/abs/2604.27817v3}.
+
+\bibitem{WDZW2011}
+J. Wang, L. Dolecek, Z. Zhang and R. Wesel,
+\emph{Absorbing Set Spectrum Approach for Practical Code Design},
+arXiv:1106.0057v1, May 31, 2011.
+\url{https://arxiv.org/abs/1106.0057v1}.
+
+\bibitem{WDW2012}
+J. Wang, L. Dolecek and R. Wesel,
+\emph{The Cycle Consistency Matrix Approach to Absorbing Sets in Separable Circulant-Based LDPC Codes},
+arXiv:1208.6094v2, December 5, 2012.
+\url{https://arxiv.org/abs/1208.6094v2}.
+
+\bibitem{MBK2023}
+E. McMillon, A. Beemer and C. A. Kelley,
+\emph{Extremal absorbing sets in low-density parity-check codes},
+Advances in Mathematics of Communications \textbf{17}(2), 465--483, 2023;
+published online March 31, 2021.
+\href{https://doi.org/10.3934/amc.2021003}{doi:10.3934/amc.2021003}.
+
+\bibitem{MPK2026}
+K. D. Morris, T. Pllaha and C. A. Kelley,
+\emph{Absorbing sets in quantum LDPC codes},
+Advances in Mathematics of Communications \textbf{23}, 234--254, 2026;
+published online March 3, 2026.
+\href{https://doi.org/10.3934/amc.2026023}{doi:10.3934/amc.2026023}.
+
+\bibitem{AC2026}
+A. Abiad and N. Castriota,
+\emph{Spectral and Additive Combinatorial Methods for Cycles and Absorbing Sets in Lifted-Product Quantum LDPC Codes},
+arXiv:2607.13666v1, July 15, 2026.
+\url{https://arxiv.org/abs/2607.13666v1}.
+
+\bibitem{PK2021}
+P. Panteleev and G. Kalachev,
+\emph{Degenerate Quantum LDPC Codes With Good Finite Length Performance},
+Quantum \textbf{5}, 585, 2021.
+\href{https://doi.org/10.22331/q-2021-11-22-585}{doi:10.22331/q-2021-11-22-585}.
+
+\bibitem{Raveendran2022}
+N. Raveendran, N. Rengaswamy, F. Rozp\k{e}dek, A. Raina, L. Jiang and B. Vasi\'c,
+\emph{Finite Rate QLDPC-GKP Coding Scheme that Surpasses the CSS Hamming Bound},
+Quantum \textbf{6}, 767, 2022.
+\href{https://doi.org/10.22331/q-2022-07-20-767}{doi:10.22331/q-2022-07-20-767}.
+
+\bibitem{Raveendran2023}
+N. Raveendran, J. Valls, A. K. Pradhan, N. Rengaswamy, F. Garcia-Herrero and B. Vasi\'c,
+\emph{Soft syndrome iterative decoding of quantum LDPC codes and hardware architectures},
+EPJ Quantum Technology \textbf{10}, 45, October 19, 2023.
+\href{https://doi.org/10.1140/epjqt/s40507-023-00201-1}{doi:10.1140/epjqt/s40507-023-00201-1}.
+\bibitem{KSXR2004}
+C. Kelley, D. Sridhara, J. Xu and J. Rosenthal,
+\emph{Pseudocodeword Weights and Stopping Sets}, ISIT 2004, Theorem III.1.
+\url{https://user.math.uzh.ch/kelley/isit2004_Chicago.pdf}.
+
+\bibitem{Rigby2019}
+A. Rigby, J. C. Olivier and P. Jarvis,
+\emph{Modified belief propagation decoders for quantum low-density parity-check codes},
+Physical Review A \textbf{100}, 012330, 2019.
+\url{https://doi.org/10.1103/PhysRevA.100.012330}.
+
+\bibitem{Miao2022}
+S. Miao, A. Schnerring, H. Li and L. Schmalen,
+\emph{Neural Belief Propagation Decoding of Quantum LDPC Codes Using Overcomplete Check Matrices},
+arXiv:2212.10245, first posted December 20, 2022; v2 March 21, 2023.
+\url{https://arxiv.org/abs/2212.10245}.
+
+\bibitem{TBF2014}
+A. Tomasoni, S. Bellini and M. Ferrari,
+\emph{Thresholds of absorbing sets in Low-Density-Parity-Check codes},
+arXiv:1401.8168v1, January 31, 2014.
+\url{https://arxiv.org/abs/1401.8168}.
+\end{thebibliography}
+\end{document}

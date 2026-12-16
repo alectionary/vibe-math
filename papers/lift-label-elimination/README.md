@@ -1,0 +1,7 @@
+# Cyclic-voltage elimination of Pasch supports
+
+[Review PDF](main.pdf) · [Editable TeX](main.tex) · [Every Lean proof file](../../formalization/lift-label-elimination/PROOFS.md) · [Claim-to-Lean inventory](../../formalization/lift-label-elimination/proof-coverage.json)
+
+Every manuscript proof has a checked Lean version. The immutable proof sources are at commit [`41307a70c2c0`](https://github.com/alectionary/vibe-math/commit/41307a70c2c0952e2222ee20ae4517a9b046030f); the PDF links directly to that revision. The 70 new mathematical modules and all named authored declarations were audited, with 61 unchanged prior research imports retained. See [publication metadata](PUBLICATION.json), [axiom audit](../../formalization/lift-label-elimination/axiom-audit.json), and [reproduction instructions](../../formalization/lift-label-elimination/README.txt).
+
+The paper proves exact label counts for two fixed bases and constructs a binary CSS `[[140q,18,6]]` family for every `q>=2`, with no elementary `(4,0)` supports in either Tanner graph. Its opening table identifies Abiad and Castriota's 15 July 2026 counting direction (Remark 4.18 and Section 6), the preceding counting formulas and spectral counterexample, and the elimination questions answered by this paper. The related-work section credits the classical voltage method and base configurations. The reference chronology gives source dates, inspected versions and elapsed days.

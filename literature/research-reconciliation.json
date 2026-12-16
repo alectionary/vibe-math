@@ -1,0 +1,1928 @@
+{
+  "checked_on": "2026-10-29",
+  "baseline_commit": "5caa811",
+  "baseline": {
+    "canonical_entries": 181,
+    "eligible_targets": 108,
+    "paper_records": 58,
+    "verified_complete_lean_targets": 3
+  },
+  "added_target_ids": [
+    "L-F25-distance-preservation",
+    "L-F25-general-protographs",
+    "L-F25-hardware-entries",
+    "L-F26-exact-distance",
+    "L-F26-logical-qubit-lifts",
+    "L-F26-replicated-comparisons"
+  ],
+  "added_paper_ids": [
+    "F25",
+    "F26"
+  ],
+  "added_entries": 6,
+  "added_eligible_targets": 3,
+  "added_relevant_section_screens": 2,
+  "full_text_screens_added": 0,
+  "central_source_records": 159,
+  "updated_target_ids": [
+    "L-P34-girth-eight",
+    "L-P34-decoding-effects",
+    "L-P34-base-design",
+    "L-P34-logical-partitions",
+    "L-F16-higher-counts",
+    "L-F16-stopping-bound",
+    "L-F16-other-absorbing",
+    "L-F25-distance-preservation"
+  ],
+  "project_derived_followups": [
+    {
+      "id": "RQ-P34-aggregate-entry",
+      "title": "Explain the remaining net representation-dependent decoding deterioration through early, reachable message mechanisms.",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "status": "partial; exact examples and onset/propagation proofs exist, aggregate mechanism remains incomplete.",
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-P34-decoding-effects"
+    },
+    {
+      "id": "RQ-P34-count-causality",
+      "title": "Isolate the effect of absorbing-set count from check degrees, routing and logical structure.",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "status": "open; existing interventions identify representation effects, not count alone.",
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-P34-decoding-effects"
+    },
+    {
+      "id": "RQ-P34-early-predictor",
+      "title": "Find an early failure predictor with independent holdout performance beyond baseline error hardness.",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "status": "partial; initial-activity associations weaken under hardness controls; late tubes certify persistence.",
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-P34-decoding-effects"
+    },
+    {
+      "id": "RQ-P34-objective-ranking",
+      "title": "Identify when cycle-only, absorbing-only or joint objectives predict superior decoding.",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "status": "open; no universally superior objective established.",
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-P34-decoding-effects"
+    },
+    {
+      "id": "RQ-P34-error-floor",
+      "title": "Derive a quantitative error-floor predictor for the stated model from structural and dynamical properties.",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "status": "open; finite inventories and experiments do not supply a general law.",
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-P34-decoding-effects"
+    },
+    {
+      "id": "RQ-F16-lift-label-elimination",
+      "title": "Classify labels eliminating Pasch supports in the two fixed cyclic covers and explain the full QC-GHP implication.",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "status": "Answered in the recorded fixed-base scope; every manuscript proof has a checked Lean version. Optimization/performance and priority are outside scope.",
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-F16-other-absorbing",
+      "report": "formalization/lift-label-elimination/RESEARCH-NOTE.txt"
+    },
+    {
+      "id": "RQ-F16-incidence-six",
+      "title": "Certify a useful incidence-aware stopping bound for the source B1 matrix and its cyclic covers.",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "status": "completed_for_the_explicit_positive_63_multiple_lift_family",
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-F16-stopping-bound",
+      "report": "formalization/stopping-bound/incidence/RESEARCH-NOTE.txt",
+      "verification": "formalization/stopping-bound/incidence/verification.json"
+    },
+    {
+      "id": "RQ-F16-minimum-support-classification",
+      "title": "Classify all size-six stopping supports of the source B1 matrix.",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "status": "completed_for_the_exact_882_column_source_matrix",
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-F16-stopping-bound",
+      "report": "formalization/stopping-bound/classification/RESEARCH-NOTE.txt",
+      "verification": "formalization/stopping-bound/classification/verification.json"
+    },
+    {
+      "id": "RQ-F16-incidence-replacement",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-F16-stopping-bound",
+      "title": "Give an incidence-conditioned stopping bound exceeding two on sparse nontrivial QC-GHP families beyond B1.",
+      "status": "answered_positively_by_reusable_partition_bound_and_explicit_infinite_families",
+      "report": "formalization/stopping-bound/stronger/RESEARCH-NOTE.txt",
+      "verification": "formalization/stopping-bound/stronger/verification.json",
+      "scope": "General two-part overlap criterion, powers-of-three fixed-degree families with logical content, exact-six weight4/8 family, and restricted same-Gram obstruction."
+    },
+    {
+      "id": "RQ-F16-spectral-replacement-existence",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-F16-stopping-bound",
+      "title": "Give a useful spectral stopping replacement above two on an explicit infinite sparse QC-GHP family without the original small-gap premise.",
+      "status": "proved_by_fourth_moment_criterion_and_joint_sidon_family",
+      "report": "formalization/stopping-bound/stronger/RESEARCH-NOTE.txt",
+      "verification": "formalization/stopping-bound/stronger/verification.json",
+      "scope": "Existence, not an optimal universal-bound classification. Classical source Lemma4.8 and overlap ingredients explicitly credited.",
+      "interpretation_role": "Precise useful-existence interpretation of the source broad direction, not a new author-numbered question."
+    },
+    {
+      "id": "RQ-F25-girth-RCPC-criterion",
+      "origin": "project_derived_followup",
+      "diagnostic_role": "our_proposed_sufficient_criterion",
+      "source_authors_asked_this_exact_question": false,
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-F25-distance-preservation",
+      "title": "Do classical girth>=8 and RCPC absence imply source LP quantum/classical distance equality for normalized3x4 monomial bases?",
+      "status": "refuted_by_infinite_lean_counterfamily",
+      "report": "formalization/distance-preservation/RESEARCH-NOTE.txt",
+      "verification": "formalization/distance-preservation/verification.json",
+      "scope": "Our proposed sufficient criterion, also false with no lighter transpose code; not the full source sufficient-condition target."
+    },
+    {
+      "id": "RQ-F25-exclude-mixed-patterns",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-F25-distance-preservation",
+      "title": "Prove or refute the strengthened condition excluding three-column partial row pairing and lighter transpose codes.",
+      "status": "open_after_bounded_fresh_diagnostic",
+      "report": "formalization/distance-preservation/RESEARCH-NOTE.txt",
+      "scope": "The repaired104-base campaign reproduces no witness within min(dC-1,11);75 cases remain capped below the required range. The separate corrected L13 C++ exclusion through13 has no Lean lower-bound certificate. Original negative outputs are superseded; see search-repair.json.",
+      "computational_evidence": [
+        "formalization/distance-preservation/fresh-corrected-summary.json",
+        "formalization/distance-preservation/intermediate-corrected.json",
+        "formalization/distance-preservation/search-repair.json"
+      ],
+      "next_proposed_target_id": "RQ-F25-truncated-distance-12",
+      "deferred_finite_certificate": {
+        "L": 13,
+        "E": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            11,
+            3
+          ],
+          [
+            0,
+            8,
+            12,
+            6
+          ]
+        ],
+        "classical_distance": 14,
+        "verified_quantum_upper": 14,
+        "quantum_lower_lean_status": "not_certified",
+        "evidence": "formalization/distance-preservation/independent-intermediate.json"
+      }
+    },
+    {
+      "id": "RQ-F25-weight7-RCPC-converse",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-F25-distance-preservation",
+      "title": "Audit and formalize the source recipe’s claimed exclusion of stabilizer-weight7 logicals in the normalized3x4 girth8 case.",
+      "status": "source_claim_verification_followup_not_new_open_math",
+      "report": "formalization/distance-preservation/STRUCTURAL-ROUTE.txt",
+      "scope": "Theorem2 states the forward RCPC implication; SectionV-B and the conclusion assert the broader recipe guarantee. The partial generic proofs and restricted144-pattern catalog support checking that claimed result. Do not present the weight7 exclusion as a newly discovered open problem."
+    },
+    {
+      "id": "RQ-F25-truncated-distance-12",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-F25-distance-preservation",
+      "related_target_ids": [
+        "L-P34-logical-partitions"
+      ],
+      "title": "For normalized fully populated source3x4 cyclic bases satisfying the strengthened entry tests and dTranspose>=dC, prove or refute dQ>=min(dC,12).",
+      "status": "open_truncated_lower_bound_with_partial_generic_lean_and_finite_evidence",
+      "report": "formalization/distance-preservation/STRUCTURAL-ROUTE.txt",
+      "scope": "Our proposed bounded lower-condition task. Assumes normalized3x4 cyclic base, classical girth>=8, no fullRCPC, no three-column partial row pairing, and dTranspose>=dC. All source supports belowmin(dC,12), both sectors and the entire stabilizer span must be controlled. The weight7 exclusion is already asserted by SourceSectionV-B and is treated as a supporting claim audit.",
+      "evidence": [
+        "formalization/distance-preservation/auxiliary-verification.json",
+        "formalization/distance-preservation/auxiliary-fixed-columns-verification.json",
+        "formalization/distance-preservation/pattern-certificate-verification.json"
+      ]
+    },
+    {
+      "id": "RQ-P09-connected-coupled",
+      "title": "Construct a connected CSS absorbing-support example with successful recovery and no physical product factor.",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "status": "Complete for the explicit15-coordinate asymmetric pair; see connected artifact.",
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-P09-all-absorbing"
+    },
+    {
+      "id": "RQ-F91-c16-css-frame",
+      "title": "Decide whether the 720-class weight-16 CSS pools of C^LP_16,9 contain a 128-pair canonical frame.",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "status": "Open follow-up. Independent physical pool completeness through weight17 and the mixed-Pauli bridge reduce unrestricted width<=17 to a128-pair frame in the720-class pools. All twelve-and-more seed4 monomial cases are excluded; eleven-and-fewer and global compatibility remain unresolved. The six-hour archive preserves20,380 unresolved leaves after3,451,122,187 nodes. A full pool frame would give width16; a complete global obstruction would give width18.",
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-F91-c16-unrestricted-width",
+      "report": "formalization/canonical-width/c16/SIX-HOURS.md",
+      "verification": "formalization/canonical-width/c16/verification.json"
+    },
+    {
+      "id": "RQ-P09-symmetric-css",
+      "title": "Construct or rule out an even-support connected common-matrix CSS example satisfying the exact stopped Gallager-B recovery contract.",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "status": "General odd-support and supported-logical obstructions proved; exact even-support full/one-step existence questions remain unresolved. No construction search performed.",
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-P09-all-absorbing",
+      "report": "formalization/gallager-b-absorbing/symmetric/README.md",
+      "verification": "formalization/gallager-b-absorbing/symmetric/verification.json",
+      "editorial_audit": "formalization/gallager-b-absorbing/symmetric/EDITORIAL-REPAIR.md"
+    },
+    {
+      "id": "RQ-F91-c16-algebraic-full-anchor",
+      "title": "Combine exact inverse identities, compatibility and bounded algebraic certificates to settle a retained original full-frame anchor.",
+      "origin": "project_derived_followup",
+      "source_authors_asked_this_exact_question": false,
+      "eligible_for_coverage": false,
+      "parent_target_id": "L-F91-c16-unrestricted-width",
+      "status": "Partial: this bounded block completes controlled comparisons and exact auxiliary results, but no full source anchor is settled. Width16/18 remains open; follow-up tests are specified in the report.",
+      "report": "formalization/canonical-width/c16/ALGEBRAIC-CONTINUATION.md"
+    }
+  ],
+  "completed_targets_added": 0,
+  "scope": "Reconciliation of already found literature and existing research. New source questions were read in primary concluding passages, not proved or exhaustively searched. Existing F16 questions were linked, not duplicated. Subsequent zero-delta (4,2) research records checked component proofs; the original six-entry cohort expansion remains historical.",
+  "source_index": "literature/research-source-index.json",
+  "research_blocks": [
+    {
+      "id": "absorbing-four-two-2026-10-23",
+      "canonical_target_id": "L-F16-other-absorbing",
+      "checked_on": "2026-10-23",
+      "report": "formalization/absorbing-four-two/RESEARCH-NOTE.txt",
+      "verification": "formalization/absorbing-four-two/verification.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "(4,2) incidence formula and M_j-only obstruction",
+      "component_not_attempted": "(4,0)",
+      "prior_art": "formalization/absorbing-four-two/prior-art.json"
+    },
+    {
+      "id": "absorbing-complex-2026-10-24",
+      "canonical_target_id": "L-F16-other-absorbing",
+      "checked_on": "2026-10-24",
+      "report": "formalization/absorbing-four-two/followup-complex/RESEARCH-UPDATE.txt",
+      "verification": "formalization/absorbing-four-two/followup-complex/verification.json",
+      "prior_art": "formalization/absorbing-four-two/followup-complex/literature-followup.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "Standard-complex character/DFT/matrix/norm/count bridge for (4,2), including the actual 49/35 source witnesses; classical scope and access reconciliation",
+      "component_not_attempted": "general (4,0)"
+    },
+    {
+      "id": "absorbing-four-zero-2026-10-24",
+      "canonical_target_id": "L-F16-other-absorbing",
+      "checked_on": "2026-10-24",
+      "report": "formalization/absorbing-four-zero/RESEARCH-NOTE.txt",
+      "verification": "formalization/absorbing-four-zero/verification.json",
+      "prior_art": "formalization/absorbing-four-zero/prior-art.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 1,
+      "component_answered": "Both incidence-corrected four-variable count formulas and the full273-variable (4,0) source-matrix/M_j-only obstruction are Lean checked; stronger(3,6)-regular140-variable full-M-equal pair with77/105alsoLeanchecked",
+      "component_not_attempted": "mathematical/formalization priority; named inaccessible final texts; standalone Lean MacWilliams transform"
+    },
+    {
+      "id": "lift-label-elimination-2026-10-24",
+      "canonical_target_id": "L-F16-other-absorbing",
+      "project_derived_followup_id": "RQ-F16-lift-label-elimination",
+      "checked_on": "2026-10-24",
+      "report": "formalization/lift-label-elimination/RESEARCH-NOTE.txt",
+      "verification": "formalization/lift-label-elimination/verification.json",
+      "prior_art": "formalization/lift-label-elimination/prior-art.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "General voltage-cycle elimination is classical. Exact all-N raw-label and slice histograms, physical incidence/counting bridges, integer-certificate soundness, full scalar-right counts and the [[140q,18,6]] family for every q>=2 now have checked Lean versions for every manuscript proof. The all-declaration axiom audit and independent exact q2 checks are recorded. No priority, decoder-performance, general gauge-orbit or canonical coverage increment is claimed.",
+      "component_not_attempted": "Decoder optimization/performance, general switching-orbit classification, and global priority claim."
+    },
+    {
+      "id": "stopping-bound-2026-10-24",
+      "canonical_target_id": "L-F16-stopping-bound",
+      "checked_on": "2026-10-24",
+      "report": "formalization/stopping-bound/RESEARCH-NOTE.txt",
+      "verification": "formalization/stopping-bound/verification.json",
+      "prior_art": "formalization/stopping-bound/prior-art.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "Checked for the exact r₂=n₂=1 scalar-factor QC-GHP form with positive integral column weight and positive base dimensions: r₁≥2 cannot satisfy σ₂²<γ/2; r₁=1 can satisfy it only at row/column density>3/4, and then 1<a+≤2 while a−<2. The exact source-matrix and stopping-set bridges are checked. Dense raw-condition examples exist. Stronger spectral bounds and general two-factor/nonabelian constructions are outside this result.",
+      "component_not_attempted": "A stronger parameter-aware/multi-eigenvalue bound; full general lifted products with both base factors matrix-valued; global priority."
+    },
+    {
+      "id": "incidence-stopping-2026-10-24",
+      "target_id": "L-F16-stopping-bound",
+      "report": "formalization/stopping-bound/incidence/RESEARCH-NOTE.txt",
+      "verification": "formalization/stopping-bound/incidence/verification.json",
+      "canonical_completion_delta": 0,
+      "scope": "Incidence-aware restricted follow-up: exact stopping distance six for A=x^27 I_7+S_7+x^54 S_7^2 and b=1+x+x^6 at every positive lift length divisible by63. Includes generic extension-search soundness, two-root certificate, both cyclic symmetries, cover projection/local-injectivity, source-matrix and CSS bridges. No quantum logical-distance or rate claim; no parameters satisfying Proposition5.1 are produced.",
+      "canonical_target_id": "L-F16-stopping-bound",
+      "prior_art": "formalization/stopping-bound/incidence/prior-art.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "Incidence-aware restricted follow-up: exact stopping distance six for A=x^27 I_7+S_7+x^54 S_7^2 and b=1+x+x^6 at every positive lift length divisible by63. Includes generic extension-search soundness, two-root certificate, both cyclic symmetries, cover projection/local-injectivity, source-matrix and CSS bridges. No quantum logical-distance or rate claim; no parameters satisfying Proposition5.1 are produced. Exact expanded-matrix sigma_2 squared is at least12; both Zhu–Chugg formula values are negative whenever their strict gap holds.",
+      "component_not_attempted": "General incidence-conditioned spectral theorem, minimum-stopping-set classification, logical ranks/distances and full higher-rank lifted products."
+    },
+    {
+      "id": "b1-stopping-classification-2026-10-24",
+      "canonical_target_id": "L-F16-stopping-bound",
+      "report": "formalization/stopping-bound/classification/RESEARCH-NOTE.txt",
+      "verification": "formalization/stopping-bound/classification/verification.json",
+      "prior_art": "formalization/stopping-bound/classification/prior-art.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "Complete base-B1 minimum-support classification: all size-six stopping supports of the exact 882-column source H_X are precisely the 441 distinct companion H_Z row supports, in a single free Z/7 x Z/63 coordinate-translation orbit. Includes exhaustive-search soundness, kernel certificate, unique center, count and actual binary source bridge. No classification for larger covers or logical-distance claim.",
+      "component_not_attempted": "Minimum-support classification of larger cyclic covers, least non-companion stopping support, logical ranks/distances and general QC-GHP design theorem."
+    },
+    {
+      "id": "stopping-source-parameter-answer-2026-10-24",
+      "canonical_target_id": "L-F16-stopping-bound",
+      "report": "formalization/stopping-bound/source-answer/RESEARCH-NOTE.txt",
+      "verification": "formalization/stopping-bound/source-answer/verification.json",
+      "prior_art": "formalization/stopping-bound/source-answer/source-ledgers/parent-prior-art.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "No positive-dimensional binary biregular scalar-factor parameter choice gives a source large root above two under the strict spectral inequality.",
+      "component_not_attempted": "Separate stronger/replacement-bound direction; not an unhandled parameter case of the current proposition.",
+      "status_interpretation": "The parameter component is answered negatively for every positive-dimensional binary biregular choice in the model used throughout the source paper (§3.2). The overall historical partial label is retained only for the distinct stronger/replacement-bound direction. General matrix-factor or nonabelian extensions are outside Proposition5.1, not unhandled cases of this parameter theorem."
+    },
+    {
+      "id": "stopping-parameter-publication-reconciliation-2026-10-24",
+      "canonical_target_id": "L-F16-stopping-bound",
+      "report": "formalization/stopping-bound/source-answer/PUBLICATION.txt",
+      "verification": "formalization/stopping-bound/source-answer/verification.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 1,
+      "component_answered": "Original Proposition5.1 useful-parameter question answered negatively by existing checked universal theorem.",
+      "component_not_attempted": "Distinct stronger/replacement-bound direction.",
+      "reason_for_completion_delta": "Correct primary status after separating the original parameter question from the additional stronger-bound direction. This counts an existing canonical question, not the two aggregation lemmas or incidence follow-ups. Earlier dated manifests retain their historical four-target cohort.",
+      "prior_art": "formalization/stopping-bound/source-answer/source-ledgers/parent-prior-art.json"
+    },
+    {
+      "id": "stopping-publication-compliance-2026-10-24",
+      "canonical_target_id": "L-F16-stopping-bound",
+      "report": "formalization/stopping-bound/SKILL-COMPLIANCE-AUDIT.md",
+      "verification": "formalization/stopping-bound/source-answer/dense-bridge-verification.json",
+      "prior_art": "formalization/stopping-bound/prior-art.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "Publication/skill audit and missing dense source bridge completed. All3 paper source/answer tables, full proof links and complete source-date deltas repaired.",
+      "component_not_attempted": "Named literature/access gaps, original dates for secondary mirrors, independent peer review and a stronger replacement bound remain outside this correction."
+    },
+    {
+      "id": "stronger-stopping-2026-10-24",
+      "checked_on": "2026-10-24",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "report": "formalization/stopping-bound/stronger/RESEARCH-NOTE.txt",
+      "verification": "formalization/stopping-bound/stronger/verification.json",
+      "conclusion": "Useful spectral replacement existence and incidence replacement existence answered positively; exact6 nontrivial family, actual Zhu-Chugg certificates and unbounded restricted Gram obstruction. Original parameter answer stays negative."
+    },
+    {
+      "id": "stronger-stopping-short-parameters-2026-10-24",
+      "checked_on": "2026-10-24",
+      "kind": "authorized_followup",
+      "canonical_target_id": "L-F16-stopping-bound",
+      "canonical_completion_delta": 0,
+      "conclusion": "Useful spectral/incidence existence positive; explicit fixed-degree4/8 family for odd n>=37 plus54-variable certificate, with actual matrix/moment/kernel/logical bridges. Original parameter answer stays negative.",
+      "proof_artifact": "formalization/stopping-bound/stronger/verification.json",
+      "literature_screen": "literature/postlemma-stopping-source-screening.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "report": "formalization/stopping-bound/stronger/RESEARCH-NOTE.txt",
+      "verification": "formalization/stopping-bound/stronger/verification.json"
+    },
+    {
+      "id": "distance-preservation-four-hour-2026-10-24",
+      "checked_on": "2026-10-24",
+      "kind": "authorized_new_problem_investigation",
+      "canonical_target_id": "L-F25-distance-preservation",
+      "canonical_completion_delta": 0,
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "conclusion": "Our girth/RCPC sufficient criterion is refuted by an infinite source-matched family; the broader source question remains open in this project.",
+      "report": "formalization/distance-preservation/RESEARCH-NOTE.txt",
+      "verification": "formalization/distance-preservation/verification.json",
+      "proof_artifact": "formalization/distance-preservation/FinalAudit.lean",
+      "literature_screen": "literature/distance-preservation-source-screening.json",
+      "indexing_extensions": [
+        "distance-preservation-sources-2026-10-24",
+        "distance-preservation-classical-source-2026-10-24"
+      ],
+      "indexing_scope": "Separate indexing extensions add24 non-denominator directions and5 fully screened papers; no precise eligible target or canonical completion is added.",
+      "supporting_structural_results": {
+        "generic_lean_proofs": [
+          "formalization/distance-preservation/LowWeightChecks.lean",
+          "formalization/distance-preservation/PermutationFixedColumns.lean"
+        ],
+        "verification": [
+          "formalization/distance-preservation/auxiliary-verification.json",
+          "formalization/distance-preservation/auxiliary-fixed-columns-verification.json"
+        ],
+        "restricted_finite_catalog": "formalization/distance-preservation/pattern-certificate-verification.json",
+        "scope": "Generic zero-or-two check-degree theorem below weight12 and a cyclic fixed-column obstruction. No full weight7 logical classification or new canonical completion."
+      },
+      "manuscript": {
+        "pdf": "formalization/distance-preservation/paper/main.pdf",
+        "tex": "formalization/distance-preservation/paper/main.tex",
+        "proof_guide": "formalization/distance-preservation/paper/PROOF-GUIDE.html",
+        "report_audit": "formalization/distance-preservation/paper/report-audit.json",
+        "source_archive": "formalization/distance-preservation/paper/distance-preservation-source.zip",
+        "status": "local_review_artifact_not_published",
+        "manuscript_date": "2026-10-25"
+      }
+    },
+    {
+      "id": "truncated-distance12-four-hour-2026-10-25",
+      "checked_on": "2026-10-25",
+      "kind": "authorized_bounded_followup_investigation",
+      "canonical_target_id": "L-F25-distance-preservation",
+      "bounded_followup_id": "RQ-F25-truncated-distance-12",
+      "canonical_completion_delta": 0,
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "conclusion": "For the strengthened normalized 3x4 criterion, a certificate-assisted written argument gives dQ>=min(dC,12). Lean checks the actual-source mixed count-profile classification through weight11, induced K2,3 equality case, singleton support/label reduction, normalization, full-span, actual matching-row, constant-row cancellation and interpreted obstruction bridges. Independent integer replay checks all183312 pattern certificates. The complete min(D,12) source-level distance theorem is not assembled; no qualifying counterexample and no canonical source completion is claimed. A complete intermediate Lean theorem proves the actual Pauli bound min(D,10) under both classical lower-bound predicates and the exact normalized girth/entry tests.",
+      "report": "formalization/distance-preservation/truncated12/RESEARCH-NOTE.txt",
+      "verification": "formalization/distance-preservation/truncated12/round1-verification.json",
+      "proof_artifact": "formalization/distance-preservation/truncated12/ThroughNine.lean",
+      "literature_screen": "literature/truncated-distance12-source-screening.json",
+      "indexing_extensions": [
+        "truncated-distance12-sources-2026-10-25",
+        "truncated-distance12-postlemma-sources-2026-10-25"
+      ],
+      "indexing_scope": "Separate extensions add19 entries, four eligible targets and four full-text paper screens. New resolution/Lean/difficulty audits remain unassessed. Canonical complete Lean count stays five.",
+      "round_status": "closed_with_partial_formalization"
+    },
+    {
+      "id": "truncated-distance12-four-hour-round2-2026-10-25",
+      "checked_on": "2026-10-25",
+      "kind": "authorized_bounded_followup_continuation",
+      "canonical_target_id": "L-F25-distance-preservation",
+      "bounded_followup_id": "RQ-F25-truncated-distance-12",
+      "canonical_completion_delta": 0,
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "conclusion": "The bounded strengthened criterion now has a general Lean Pauli bound min(D,12), with actual source supports, both full stabilizer spans, all finite certificates and source distance minima. Current exact admission and remaining obligations are in the verification manifest. The broader source sufficient-condition question for dQ=dC is not marked solved; no canonical completion is credited.",
+      "report": "formalization/distance-preservation/truncated12/paper/main.pdf",
+      "verification": "formalization/distance-preservation/truncated12/verification.json",
+      "proof_artifact": "formalization/distance-preservation/truncated12/DistanceTwelve.lean",
+      "literature_screen": "literature/truncated-distance12-source-screening.json",
+      "indexing_scope": "No additional paper/question cohort in this continuation; prior harvested questions and all unresolved audits are preserved. Canonical complete Lean target count remains five.",
+      "round_status": "closed_with_completed_bounded_followup"
+    },
+    {
+      "id": "connected-gallager-2026-10-26",
+      "canonical_target_id": "L-P09-all-absorbing",
+      "component_answered": "Connected actual Tanner graph, positive encoded dimension, no physical product cut, all128 supported Z-errors recovered under both syndrome tests",
+      "component_not_attempted": "Symmetric CSS, prescribed girth/degree and both-sector variants; current status unassessed",
+      "report": "formalization/gallager-b-absorbing/connected/README.md",
+      "verification": "formalization/gallager-b-absorbing/connected/verification.json",
+      "prior_art": "formalization/gallager-b-absorbing/connected/prior-art.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0
+    },
+    {
+      "id": "l-f91-c16-unrestricted-width-2026-10-26",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "checked_on": "2026-10-26",
+      "report": "formalization/canonical-width/c16/INVESTIGATION.md",
+      "verification": "formalization/canonical-width/c16/verification.json",
+      "prior_art": "formalization/canonical-width/c16/prior-art.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "Historical block checked an 88-pair partial frame and three-prototype partner searches. The 2026-10-27 audit found missing partners: its 13-15 monomial inferences needed the corrected replay, and its 33 twelve-monomial whole-orbit exclusions are retracted. Unrestricted width remains 16 or 18",
+      "component_not_attempted": "Complete partner-domain searches (later repaired for 13-15); exact f; independent enumerator; Lean certificate; global compatibility"
+    },
+    {
+      "id": "l-f91-c16-partner-domain-audit-2026-10-27",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "checked_on": "2026-10-27",
+      "report": "formalization/canonical-width/c16/TAKEOVER.md",
+      "verification": "formalization/canonical-width/c16/verification.json",
+      "prior_art": "formalization/canonical-width/c16/takeover-prior-art.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "Corrected complete-domain searches exclude listed-pool CSS frames with 13 or more seed-4 X monomials: 9, 6897 and 449904 full-rank quotient cases for 15, 14 and 13 monomials. The old 33 twelve-monomial orbit exclusions are retracted because their partner domain was incomplete. The unrestricted width remains 16 or 18.",
+      "component_not_attempted": "Exact unrestricted width; complete twelve-and-fewer monomial exclusions; independent pool-completeness proof; Lean certificate. Global finite models returned no decision"
+    },
+    {
+      "id": "l-f91-c16-four-hour-continuation-2026-10-27",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "checked_on": "2026-10-27",
+      "report": "formalization/canonical-width/c16/FOUR-HOURS.md",
+      "verification": "formalization/canonical-width/c16/verification.json",
+      "prior_art": "formalization/canonical-width/c16/four-hours-prior-art.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "All116 corrected twelve-monomial translation classes are excluded, covering54,411,742,864 partner assignments with16,203,129 quotient calls after prefix pruning and zero caps. Any complete-pool width16 CSS frame has at most11 seed4 X monomials. Independent physical pool completeness is reproduced through weight17. Exact unrestricted width remains16 or18; no Lean certificate. Global campaign preserved669,402,203 nodes with20,558 unresolved leaves; all global solver runs remained undecided. Closeout was late:07:12:57UTC and later, after the05:26:36 deadline.",
+      "component_not_attempted": "Exact unrestricted width and Lean certificate remain open. Only one of273 eleven-monomial classes is excluded; no global conclusion follows from time limits. Exact-target Lean discovery and the named new literature leads remain unassessed."
+    },
+    {
+      "id": "l-f91-c16-six-hour-continuation-2026-10-27",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "checked_on": "2026-10-27",
+      "report": "formalization/canonical-width/c16/SIX-HOURS.md",
+      "verification": "formalization/canonical-width/c16/six-hours-results/final/verification.json",
+      "prior_art": "formalization/canonical-width/c16/six-hours-prior-art.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "Six-hour continuation preserves an incomplete global search with3,451,122,187 nodes and20,380 unresolved leaves. Both exact static SAT models returned UNKNOWN. Complete finite graph-symmetry and orbit-profile certificates, checked rank/shape cuts and reproducible model inputs are preserved. The unrestricted width remains16 or18; best physical partial frame88; no Lean certificate.",
+      "component_not_attempted": "No exact-width or Lean completion. The full frame question and proposed stronger phase/owner-allocation follow-up remain open. F99/F100 canonical question reconciliation and product-basis search-lead screening remain incomplete, explicitly preserved rather than counted as zero-question screens."
+    },
+    {
+      "id": "symmetric-css-2026-10-26",
+      "canonical_target_id": "L-P09-all-absorbing",
+      "component_answered": "General odd-support quantum-recovery obstruction under equality of full stabilizer row spaces; exact full/benchmark question interfaces.",
+      "component_not_attempted": "Even-support existence or nonexistence; no candidate search.",
+      "report": "formalization/gallager-b-absorbing/symmetric/README.md",
+      "verification": "formalization/gallager-b-absorbing/symmetric/verification.json",
+      "prior_art": "formalization/gallager-b-absorbing/symmetric/prior-art.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0
+    },
+    {
+      "id": "symmetric-css-editorial-2026-10-26",
+      "canonical_target_id": "L-P09-all-absorbing",
+      "component_answered": "Main-text chronology, discovery citation, explanatory proof dependency appendix, targeted source review and evidence-backed skill closeout requirements.",
+      "component_not_attempted": "Even-support construction search",
+      "report": "formalization/gallager-b-absorbing/symmetric/EDITORIAL-REPAIR.md",
+      "verification": "formalization/gallager-b-absorbing/symmetric/verification.json",
+      "prior_art": "formalization/gallager-b-absorbing/symmetric/prior-art.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0
+    },
+    {
+      "id": "l-f91-c16-structural-comparison-2026-10-27",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "checked_on": "2026-10-27",
+      "report": "formalization/canonical-width/c16/STRUCTURAL-COMPARISON.md",
+      "verification": "formalization/canonical-width/c16/structural-results/verification.json",
+      "prior_art": "formalization/canonical-width/c16/structural-prior-art.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "The structural comparison excludes quarter-turn invariant full frames by checked DRAT certificates and certifies an exact rational feasible point of the basic degree-two cyclic moment SDP. That particular relaxation cannot exclude128. Local Hall tests remove5327 of34116 conditional phase choices, with no newly excluded whole holdout row or established global speedup. Unrestricted width remains16 or18, best physical partial frame88, no Lean completion.",
+      "component_not_attempted": "No unrestricted-width or Lean completion. Historical C16 source IDs F99/F100 collided with parallel published additions and are centrally remapped to F143/F144; immutable earlier reports retain their historical names. Their question screens and prior product-basis leads remain incomplete."
+    },
+    {
+      "id": "l-f91-c16-pool-inversion-2026-10-27",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "checked_on": "2026-10-27",
+      "report": "formalization/canonical-width/c16/INVERSION.md",
+      "verification": "formalization/canonical-width/c16/inversion-results/verification.json",
+      "prior_art": "formalization/canonical-width/c16/inversion-prior-art.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "Exact source coordinate changes identify both720-vector pools with nine-by-five cyclic Cartesian dictionaries of primitive rank-one2-by2 matrices over F4[epsilon]/epsilon^16, with transpose sector exchange. A written thin-module dimension formula gives a four-type augmentation spanning condition for every full basis; any three types span at most125. Reduced dimension8 pools have maximum frame7 by checked SAT/DRAT, but a source-specific descent theorem is missing. Explicit counterexamples refute generic descent and generic half-basis ruling arguments. Original width remains16 or18, physical partial frame88, no Lean completion.",
+      "component_not_attempted": "No unrestricted-width or Lean completion. No full-C16 search resumed. Period-two quotient and alternative identity models UNKNOWN. Source-specific residue descent unproved; generic descent explicitly false. No new academic full text retrieved or screened; prior source/access gaps retained."
+    },
+    {
+      "id": "l-f91-c16-inverse-four-hours-2026-10-27",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "checked_on": "2026-10-27",
+      "report": "formalization/canonical-width/c16/INVERSE-FOUR-HOURS.md",
+      "verification": "formalization/canonical-width/c16/inverse-four-hour-results/verification.json",
+      "prior_art": "formalization/canonical-width/c16/inverse-four-hour-results/prior-art-access.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "Exact integer certificates prove that every full original minimum-pool frame uses at least three thin families in each sector, and exclude supports{0,1,2},{0,1,4},{1,2,4} independently in either sector. A1680-point enlargement preserves the original residues, exact thin orbits, projective directions, thin modules and transpose exchange yet admits a full frame, refuting aggregate descent. Full width remains16 or18; best physical partial frame88; no Lean completion or demonstrated global speedup.",
+      "component_not_attempted": "No unrestricted-width or Lean completion. Stronger numerical models remain uncertified; no new academic full text retrieved. Historical C16 background IDs are now centrally F152/F153, preserving published SEM F143/F144 and earlier immutable reports."
+    },
+    {
+      "id": "c16-literature-method-comparison-20261028",
+      "checked_on": "2026-10-28",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "report": "formalization/canonical-width/c16/LITERATURE-TECHNIQUES.md",
+      "source_ledger": "formalization/canonical-width/c16/literature-techniques-results/sources.json",
+      "question_answered": "Literature applicability and ranked next-method comparison only; no C16 width answer.",
+      "canonical_target_delta": 0,
+      "completed_lean_target_delta": 0,
+      "next_target": "Follow-up: bounded coherent third-moment pilot, proposed and not run.",
+      "verification": "formalization/canonical-width/c16/literature-techniques-results/verification.json",
+      "component_answered": "Primary literature applicability reviewed; coherent conditional moments recommended for a bounded pilot",
+      "component_not_attempted": "No new solver campaign, C16 resolution, source exclusion or Lean completion",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0
+    },
+    {
+      "id": "c16-overnight-20261028",
+      "checked_on": "2026-10-28",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "report": "formalization/canonical-width/c16/OVERNIGHT-RESEARCH.md",
+      "verification": "formalization/canonical-width/c16/overnight-results/evaluation-replay.json",
+      "source_ledger": "formalization/canonical-width/c16/overnight-results/paper-screening.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "Exact joint034/034 frame exclusion; optimal12-orbit hitting cover for all source X bases and12 normalized selected-vector frame cases; exact128 asymptotic-rank barrier and all6238 reciprocal-neighbor/parity moment cuts nonseparating at the saved rational point. Independently checked optimal1082 selected-pair completion cover within the whole-orbit X-basis-cover strategy; all1082 completions remain unresolved.",
+      "component_not_attempted": "Unrestricted width remains16/18. No complete Lean target. No proven finishing runtime. Selected third-moment numerics do not supply a new certificate."
+    },
+    {
+      "id": "c16-joint-cover-20261028",
+      "checked_on": "2026-10-28",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "report": "formalization/canonical-width/c16/JOINT-COVER.md",
+      "verification": "formalization/canonical-width/c16/joint-cover-results/verification.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "A proved518-case paired-basis cover, minimum over6238 allowed source-pair witness orbits; no proper subcover from any trace-one linear functional; all1082 prior residual graphs pairwise nonisomorphic;91125 bounded joint-rank cuts exactly nonseparating",
+      "component_not_attempted": "No conditional case completion, unrestricted width answer or Lean completion. Smaller nonnested/nonlinear covers and case-family obstructions remain open. No new source paper was acquired, and no novelty or current literature-completeness claim is made."
+    },
+    {
+      "id": "c16-matrix-witnesses-20261028",
+      "checked_on": "2026-10-28",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "report": "formalization/canonical-width/c16/NONLINEAR-COVER.md",
+      "verification": "formalization/canonical-width/c16/matrix-witness-results/verification.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "A proved505-case proper nonlinear subcover of518 using16 simultaneous parity identities and induced-matching compatibility; physical CNF regeneration andDRAT replay. Bounded broader witness searches,26964 principal conditional minor witnesses,505 anchored partial signature certificates and a residual-selected independent witness are preserved",
+      "component_not_attempted": "No full source completion case, original width answer or Lean completion. The witness705/705 doubles the functional span at the chosen anchor, but its next solver comparison is unrun. No new research paper was acquired or counted."
+    },
+    {
+      "id": "c16-residual-identities-20261028",
+      "checked_on": "2026-10-28",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "report": "formalization/canonical-width/c16/RESIDUAL-IDENTITIES.md",
+      "verification": "formalization/canonical-width/c16/residual-identity-results/verification.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "component_answered": "A complete497-case proper subcover of505 with independent physical CNF/DRAT replay;87 independent residual-guided matrix identities and physical positive witnesses through86 at one anchor;109 disjoint partial signature supports give a method-specific cover lower bound.",
+      "component_not_attempted": "No source width answer, completed retained anchor or Lean completion. The final87-equation call and bounded compact proof timeouts remainUNKNOWN. No new research paper is acquired or counted; no numerical status is promoted to a proof."
+    },
+    {
+      "id": "c16-theory-loop-20261028",
+      "checked_on": "2026-10-28",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "report": "formalization/canonical-width/c16/THEORY-LOOP.md",
+      "verification": "formalization/canonical-width/c16/theory-loop-results/verification.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "paper_record_delta": 1,
+      "full_text_screen_delta": 1,
+      "component_answered": "Independent physical replay proves a428-case sufficient cover, net69 fewer than497 by symmetry normalization and nonnested exchange. Rank32 residual and conditional affine-span necessities are checked. F158 is fully screened and four broad research directions are indexed outside the eligible denominator",
+      "component_not_attempted": "The original width remains16/18; physical partial frame88 and all428 full completions unresolved. Three bounded no-gain rounds trigger early stop; no Lean completion, minimum-cover claim, full-search speedup or finishing-time estimate",
+      "indexing_delta_recorded_separately": "c16-parity-cdcl-screen-20261028"
+    },
+    {
+      "id": "c16-rank-cover-20261029",
+      "checked_on": "2026-10-29",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "report": "formalization/canonical-width/c16/RANK-COVER-CONTINUATION.md",
+      "verification": "formalization/canonical-width/c16/rank-cover-results/refined-independent-check.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "paper_record_delta": 0,
+      "full_text_screen_delta": 0,
+      "component_answered": "Independent physical replay checks112 frozen oracle calls and47 mixed-rank obstruction certificates. Both28-case cohorts have24 strengthened SAT and4 UNKNOWN versus28 baseline SAT; no checked cover reduction",
+      "component_not_attempted": "Source width remains16/18, physical partial frame88 and cover418. No full source anchor is completed, no new source or Lean target is added, and pilot runtimes show no acceleration"
+    },
+    {
+      "id": "c16-transfer-20261029",
+      "checked_on": "2026-10-29",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "report": "formalization/canonical-width/c16/TRANSFER-FOUR-HOURS.md",
+      "verification": "formalization/canonical-width/c16/transfer-results/verification.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "paper_record_delta": 0,
+      "full_text_screen_delta": 0,
+      "component_answered": "Three frozen held-out baseline/seeded pairs all independently prove UNSAT; clean physical/CNF/DRAT replay and domain inclusion reduce the sufficient cover408 to405. Seeded discovery totals319.46s versus787.57s on the three selected cases; this is limited reuse evidence, not a general or end-to-end speedup claim. A complete independent384-case screen finds one strict order4 forbidden pair, missed by complete order3. A16200-pair producer screen completes with four positive word classes independently checked, while its full negative replay is pending. Two full/global trials areUNKNOWN.31408 conditioned moment inequalities separate the old rational point in47 rows, but the strengthened relaxation has no exact feasibility or infeasibility certificate. Research paused at user request; width16/18, physical88/128, zero full source anchors solved, and Lean status unchanged.",
+      "component_not_attempted": "No original width or Lean answer. Research paused at user request; stronger moment and order4 global models prepared but not run. Full16200 negative pair-catalog replay and new clean-checkout theory replay remain pending."
+    },
+    {
+      "id": "c16-moments-20261030",
+      "checked_on": "2026-10-30",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "report": "formalization/canonical-width/c16/MOMENT-RESUMPTION.md",
+      "verification": "formalization/canonical-width/c16/moment-resumption-results/verification.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "paper_record_delta": 0,
+      "full_text_screen_delta": 0,
+      "component_answered": "The user explicitly revoked the pause. Exact rational feasibility now covers the combined finite profile/capacity/weighted/forbidden/ownership/circuit/legacy families,280 closed-rank rows,213662 saved global-obstruction conditional rows,and all Boolean triples. An independent direct integer consumer constructs46558845 local triple distributions including symmetry duplicates. Five further exact rank cuts and a shared orbit32 profile-distribution inequality strictly separate this point; the latter fixes auxiliary profile weights, and its free-weight90-anchor pilot timed out. No source answer follows. Global continuation remainsUNKNOWN with complete replay. Width16/18,cover405,physical88/128,zero full-source anchors excluded,and Lean status stay unchanged. A smaller14-anchor free-weight follow-up now succeeds: an independently checked12-anchor projected inequality separates the same first/second moments by5539176242857167/565201753234997248, resolving the auxiliary-weight caveat for this new cut. The final intersection has not yet been solved.",
+      "component_not_attempted": "No source width or Lean resolution. The SageMath software-documentation reference does not add a paper or question. No exact feasibility is inferred from numerical common-profile pilots or bounded rank nonseparation. Full-source finishing time remains unknown."
+    },
+    {
+      "id": "c16-coupling-20261030",
+      "checked_on": "2026-10-30",
+      "canonical_target_id": "L-F91-c16-unrestricted-width",
+      "report": "formalization/canonical-width/c16/COUPLING-CONTINUATION.md",
+      "verification": "formalization/canonical-width/c16/coupling-results/verification.json",
+      "canonical_entry_delta": 0,
+      "eligible_target_delta": 0,
+      "complete_canonical_lean_target_delta": 0,
+      "paper_record_delta": 1,
+      "full_text_screen_delta": 0,
+      "component_answered": "Exact signed compatible-basis pricing and counting identities yield54 accepted partner inequalities, including coefficient64 forms. Refreshing an existing five-event method adds234 exact integer-form rows, and the combined model contains308 rank rows. The latest global relaxation point15 is still exactly feasible, including all older conditional families and every Boolean triple. At witness12, an exact45-basis unconditional mixture and28 individual conditional rank-law certificates establish whole-family feasibility barriers;12 conditional cuts and5 unresolved anchors are separately recorded. Both four-X and both two-X/two-Z count-only extensions have exact feasible solutions at their recorded points. The full775 auxiliary hull has exact affine dimension771:14 apparent saved-sample identities have physical counterexamples, and772 verified columns span the full hull. Latest-point exchange, small phase-I and direct full-selector trials remain inconclusive. A written follow-up derives two-sided full-basis support over16 anchor patterns; implementation and unanchored mutual pairing remain open. Source width16/18, cover405, physical88/128, zero full source anchors excluded and Lean status are unchanged. No finishing-time bound or general source-search speedup is established. Cunningham1984 is indexed as F173, with fulltext acquisition requested in issue63 and no complexity transfer claimed.",
+      "canonical_target_answered": false,
+      "scope": "Six-hour follow-up results verified and saved; final publication handoff in progress. Source question unresolved, no new canonical target or Lean completion."
+    }
+  ],
+  "indexing_extensions": [
+    {
+      "id": "beezer-final-journal-2026-10-24",
+      "checked_on": "2026-10-24",
+      "baseline": {
+        "canonical_entries": 187,
+        "eligible_targets": 111,
+        "paper_records": 60,
+        "full_text_screens": 57,
+        "verified_complete_lean_targets": 3
+      },
+      "added_target_ids": [
+        "L-F27-generator-basis",
+        "L-F27-minimal-girth-designs",
+        "L-F27-constant-configurations"
+      ],
+      "added_paper_ids": [
+        "F27"
+      ],
+      "added_entries": 3,
+      "added_eligible_targets": 1,
+      "full_text_screens_added": 1,
+      "completed_targets_added": 0,
+      "report": "formalization/absorbing-four-zero/BEEZER-REVIEW.txt"
+    },
+    {
+      "id": "absorbing-source-question-screen-2026-10-24",
+      "checked_on": "2026-10-24",
+      "baseline": {
+        "canonical_entries": 190,
+        "eligible_targets": 112,
+        "paper_records": 61,
+        "full_text_screens": 58,
+        "verified_complete_lean_targets": 4
+      },
+      "added_target_ids": [
+        "L-F29-ensemble-distributions",
+        "L-F30-ccm-other-structures",
+        "L-F38-extra-cycle-information",
+        "L-F38-switching-trapping-sets",
+        "L-F34-asymptotic-statistical-extension",
+        "L-F34-approximation-gap",
+        "L-F34-sinkhorn-gap-bound",
+        "L-F34-gap-versus-width",
+        "L-F34-hodge-width-threshold",
+        "L-F34-sts13-hodge-test",
+        "L-F35-sliding-window-harmful-objects",
+        "L-F35-alternative-base-performance",
+        "L-F39-ub-distance",
+        "L-F39-beyond-divisor",
+        "L-F39-ub-decoding",
+        "L-F39-ub-logical-gates",
+        "L-F40-maxi-pasch",
+        "L-F40-maximal-partial-bases",
+        "L-F40-lambda-triple-bases",
+        "L-F41-constant-sts-configurations",
+        "L-F41-strict-full-basis",
+        "L-F52-general-even-freeness-bounds",
+        "L-F52-new-even-free-constructions",
+        "L-F49-relative-substructure-harm",
+        "L-F49-auxiliary-budget",
+        "L-F49-small-weight-degeneracy",
+        "L-F28-quantum-trapping-enumeration",
+        "L-F28-symmetric-stabilizer-enumeration",
+        "L-F28-correlated-noncss-trapping",
+        "L-F28-degeneracy-low-complexity-decoding",
+        "L-F28-beyond-sqrt-distance-performance",
+        "L-F42-ai-decoder-structures",
+        "L-F42-larger-dem-search",
+        "L-F42-dem-aware-decoding",
+        "L-F48-haemers-spectrum",
+        "L-F55-moore-degree57",
+        "L-F55-partial-geometry-664",
+        "L-F62-grid-free-sts",
+        "L-F61-generator-girth7-sts",
+        "L-F61-other-design-girth5",
+        "L-F61-design-to-graph-cages",
+        "L-F61-moore-designs",
+        "L-F61-more-fundamental-generators",
+        "L-F61-asymptotic-generator-avoidance",
+        "L-F53-counting-upper-bound",
+        "L-F53-maximal-sts-girth",
+        "L-F53-pseudorandom-decomposition",
+        "L-F53-high-girth-factorizations",
+        "L-F50-systematic-weight-distributions",
+        "L-F65-minimum-degree-threshold",
+        "L-F65-random-high-girth-designs",
+        "L-F66-latin-enumeration",
+        "L-F66-uniform-sampling",
+        "L-F66-intercalate-lower-tail",
+        "L-F66-intercalate-upper-tail",
+        "L-F66-partial-latin-extremal",
+        "L-F66-maximum-intercalates",
+        "L-F66-hilton-no-subsquares",
+        "L-F66-poisson-three-subsquares",
+        "L-F66-no-large-subsquares",
+        "L-F66-minimum-cuboctahedra",
+        "L-F52-seven-even-free-sts"
+      ],
+      "added_paper_ids": [
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F49",
+        "F50",
+        "F51",
+        "F52",
+        "F53",
+        "F54",
+        "F55",
+        "F56",
+        "F57",
+        "F58",
+        "F59",
+        "F60",
+        "F61",
+        "F62",
+        "F63",
+        "F64",
+        "F65",
+        "F66"
+      ],
+      "added_entries": 62,
+      "added_eligible_targets": 23,
+      "full_text_screens_added": 32,
+      "incomplete_paper_records_added": 7,
+      "completed_targets_added": 0,
+      "report": "literature/RESEARCH-QUESTION-SCREENING.md",
+      "summary": "Version-specific screening of every paper encountered in the four-variable absorbing-set and lift-label investigation, plus direct primary resolution checks. Known solved/refuted statements and duplicate occurrences are recorded separately."
+    },
+    {
+      "id": "stopping-bound-source-screen-2026-10-24",
+      "checked_on": "2026-10-24",
+      "baseline": {
+        "canonical_entries": 252,
+        "eligible_targets": 135,
+        "paper_records": 100,
+        "full_text_screens": 90,
+        "verified_complete_lean_targets": 4
+      },
+      "added_target_ids": [
+        "L-F67-redundant-check-design",
+        "L-F68-integer-tightening",
+        "L-F68-degree-stratification",
+        "L-F68-decoder-quality",
+        "L-F69-general-distance",
+        "L-F70-efficient-decoding",
+        "L-F70-generator-weight",
+        "L-F70-other-complexes",
+        "L-F70-explicit-components",
+        "L-F70-robustness-exponent"
+      ],
+      "added_paper_ids": [
+        "F67",
+        "F68",
+        "F69",
+        "F70",
+        "F71",
+        "F72"
+      ],
+      "added_entries": 10,
+      "added_eligible_targets": 0,
+      "full_text_screens_added": 4,
+      "completed_targets_added": 0,
+      "report": "literature/stopping-bound-source-screening.json",
+      "summary": "Four new complete primary-text screens add ten broad historical directions, with two named classical full-text/archival gaps. The F16 tightening component remains attached to its existing canonical target. No precise-target or completion increment.",
+      "incomplete_paper_records_added": 2
+    },
+    {
+      "id": "incidence-stopping-source-screen-2026-10-24",
+      "checked_on": "2026-10-24",
+      "baseline": {
+        "canonical_entries": 262,
+        "eligible_targets": 135,
+        "paper_records": 106,
+        "full_text_screens": 94,
+        "verified_complete_lean_targets": 4
+      },
+      "added_target_ids": [
+        "L-F73-residual-erasure-techniques",
+        "L-F74-socket-partition-design",
+        "L-F74-faster-implementation",
+        "L-F74-direct-trapping-search",
+        "L-F75-pruned-cluster-combination"
+      ],
+      "added_paper_ids": [
+        "F73",
+        "F74",
+        "F75",
+        "F76"
+      ],
+      "added_entries": 5,
+      "added_eligible_targets": 0,
+      "full_text_screens_added": 3,
+      "incomplete_paper_records_added": 1,
+      "completed_targets_added": 0,
+      "report": "literature/incidence-stopping-source-screening.json",
+      "summary": "Three primary full-text screens add five broad historical directions; one 2026 HGP access gap. A project-derived exact incidence family certificate remains supporting evidence under L-F16, without another canonical completion."
+    },
+    {
+      "id": "stronger-stopping-source-screen-2026-10-24",
+      "checked_on": "2026-10-24",
+      "baseline": {
+        "canonical_entries": 267,
+        "eligible_targets": 135,
+        "paper_records": 110,
+        "full_text_screens": 97,
+        "verified_complete_lean_targets": 5
+      },
+      "added_target_ids": [
+        "L-F77-polynomial-redundancy",
+        "L-F77-Golay34",
+        "L-F77-MDS-invariance",
+        "L-F77-locally-thin-three",
+        "L-F77-locally-thin-monotone",
+        "L-F77-general-lower-bounds",
+        "L-F77-nonbinary-constructions",
+        "L-F77-MDS-exact",
+        "L-F77-other-channels",
+        "L-F77-locally-thin-sequence",
+        "L-F78-cyclic-good",
+        "L-F78-Artin",
+        "L-F78-GB-scaling",
+        "L-F78-higher-k-fault-tolerance",
+        "L-F78-local-above-square-root",
+        "L-F78-other-commuting-matrices",
+        "L-F78-measurement-tradeoff",
+        "L-F79-minsum-erasure",
+        "L-F79-circuit-erasure",
+        "L-F80-design-enumerators"
+      ],
+      "added_paper_ids": [
+        "F77",
+        "F78",
+        "F79",
+        "F80"
+      ],
+      "added_entries": 20,
+      "added_eligible_targets": 8,
+      "full_text_screens_added": 4,
+      "completed_targets_added": 0,
+      "incomplete_paper_records_added": 0,
+      "report": "formalization/stopping-bound/stronger/RESEARCH-NOTE.txt"
+    },
+    {
+      "id": "xia-fu-stopping-source-screen-2026-10-24",
+      "checked_on": "2026-10-24",
+      "baseline": {
+        "canonical_entries": 287,
+        "eligible_targets": 143,
+        "paper_records": 114,
+        "full_text_screens": 101,
+        "verified_complete_lean_targets": 5
+      },
+      "added_target_ids": [
+        "L-F81-optimal-LP-existence",
+        "L-F81-optimal-LP-minimum-rows",
+        "L-F81-TypeII-l4-distance"
+      ],
+      "added_paper_ids": [
+        "F81"
+      ],
+      "added_entries": 3,
+      "added_eligible_targets": 1,
+      "full_text_screens_added": 1,
+      "completed_targets_added": 0,
+      "incomplete_paper_records_added": 0,
+      "report": "literature/xia-fu-stopping-source-screening.json"
+    },
+    {
+      "id": "postlemma-stopping-source-screen-2026-10-24",
+      "checked_on": "2026-10-24",
+      "baseline": {
+        "canonical_entries": 290,
+        "eligible_targets": 144,
+        "paper_records": 115,
+        "full_text_screens": 102,
+        "verified_complete_lean_targets": 5
+      },
+      "added_target_ids": [
+        "L-F82-higher-column-DM",
+        "L-F82-general-DCA",
+        "L-F82-improved-minimum-distance",
+        "L-F82-larger-stopping-sets",
+        "L-F83-optimal-index"
+      ],
+      "added_paper_ids": [
+        "F82",
+        "F83",
+        "F84",
+        "F85"
+      ],
+      "added_entries": 5,
+      "added_eligible_targets": 0,
+      "new_paper_records": 4,
+      "full_text_screens_added": 4,
+      "completed_targets_added": 0,
+      "incomplete_paper_records_added": 0,
+      "report": "literature/postlemma-stopping-source-screening.json"
+    },
+    {
+      "id": "quantum-next-selection-2026-10-24",
+      "checked_on": "2026-10-24",
+      "summary": "Selected L-F25-distance-preservation as the next new quantum coding problem. Compared F26 rank/distance, F39 distance and F49 degeneracy; no theorem solved. Upgraded two existing paper question screens without adding entries.",
+      "baseline": {
+        "canonical_entries": 295,
+        "eligible_targets": 144,
+        "paper_records": 119,
+        "full_text_screens": 106,
+        "verified_complete_lean_targets": 5
+      },
+      "added_target_ids": [],
+      "added_paper_ids": [],
+      "added_entries": 0,
+      "added_eligible_targets": 0,
+      "new_paper_records": 0,
+      "full_text_screens_added": 2,
+      "completed_targets_added": 0,
+      "incomplete_paper_records_added": -2,
+      "report": "literature/quantum-next-selection-2026-10-24.json"
+    },
+    {
+      "id": "distance-preservation-sources-2026-10-24",
+      "checked_on": "2026-10-24",
+      "summary": "Four accessible primary papers screened during the F25 investigation; 24 broad directions harvested. No new eligible mathematical target or canonical completion.",
+      "baseline": {
+        "canonical_entries": 295,
+        "eligible_targets": 144,
+        "paper_records": 119,
+        "full_text_screens": 108,
+        "verified_complete_lean_targets": 5
+      },
+      "added_target_ids": [
+        "L-F86-surgery-cost",
+        "L-F86-structured-decoding",
+        "L-F86-superconducting-routing",
+        "L-F86-atom-movement",
+        "L-F86-experimental-processors",
+        "L-F86-teraquop-certification",
+        "L-F86-beam-decoder-comparison",
+        "L-F86-atom-loss",
+        "L-F87-qdistevol-refinement",
+        "L-F87-faster-bposd",
+        "L-F88-solver-scaling",
+        "L-F88-non-css",
+        "L-F88-subsystem",
+        "L-F88-verified-row-reduction",
+        "L-F88-circuit-integration",
+        "L-F88-gate-calculus",
+        "L-F89-inherited-logicals",
+        "L-F89-gadget-distance",
+        "L-F89-operation-transfer",
+        "L-F89-thermodynamic-branches",
+        "L-F89-decoder-transfer",
+        "L-F89-hardware-transfer",
+        "L-F89-other-code-families",
+        "L-F89-general-nontransversal-surgery"
+      ],
+      "added_paper_ids": [
+        "F86",
+        "F87",
+        "F88",
+        "F89"
+      ],
+      "added_entries": 24,
+      "added_eligible_targets": 0,
+      "new_paper_records": 4,
+      "full_text_screens_added": 4,
+      "completed_targets_added": 0,
+      "incomplete_paper_records_added": 0,
+      "report": "literature/distance-preservation-source-screening.json"
+    },
+    {
+      "id": "distance-preservation-classical-source-2026-10-24",
+      "checked_on": "2026-10-24",
+      "summary": "Added the already indexed Kelley et al. classical predecessor to paper coverage after reading its complete one-page proceedings text. No new target or canonical completion.",
+      "baseline": {
+        "canonical_entries": 319,
+        "eligible_targets": 144,
+        "paper_records": 123,
+        "full_text_screens": 112,
+        "verified_complete_lean_targets": 5
+      },
+      "added_target_ids": [],
+      "added_paper_ids": [
+        "F90"
+      ],
+      "added_entries": 0,
+      "added_eligible_targets": 0,
+      "new_paper_records": 1,
+      "full_text_screens_added": 1,
+      "completed_targets_added": 0,
+      "incomplete_paper_records_added": 0,
+      "report": "literature/distance-preservation-source-screening.json"
+    },
+    {
+      "id": "truncated-distance12-sources-2026-10-25",
+      "checked_on": "2026-10-25",
+      "summary": "One new primary paper screened; three fixed mathematical questions and three broad directions harvested. No canonical target completion.",
+      "baseline": {
+        "canonical_entries": 319,
+        "eligible_targets": 144,
+        "paper_records": 124,
+        "full_text_screens": 113,
+        "verified_complete_lean_targets": 5
+      },
+      "added_target_ids": [
+        "L-F91-c16-unrestricted-width",
+        "L-F91-c20-unrestricted-width",
+        "L-F91-pp1024-joint-parameters",
+        "L-F91-nonabelian-common-action",
+        "L-F91-rate-distance-frame-design",
+        "L-F91-measurement-interfaces"
+      ],
+      "added_paper_ids": [
+        "F91"
+      ],
+      "added_entries": 6,
+      "added_eligible_targets": 3,
+      "new_paper_records": 1,
+      "full_text_screens_added": 1,
+      "completed_targets_added": 0,
+      "incomplete_paper_records_added": 0,
+      "report": "literature/truncated-distance12-source-screening.json"
+    },
+    {
+      "id": "truncated-distance12-postlemma-sources-2026-10-25",
+      "checked_on": "2026-10-25",
+      "summary": "Three post-lemma primary papers screened; one speculative square-root conjecture, seven broad directions and five held formulations harvested. No canonical completion.",
+      "baseline": {
+        "canonical_entries": 325,
+        "eligible_targets": 147,
+        "paper_records": 125,
+        "full_text_screens": 114,
+        "verified_complete_lean_targets": 5
+      },
+      "added_target_ids": [
+        "L-F92-distance-scaling",
+        "L-F92-ambient-search-bound",
+        "L-F93-weight5-square-root",
+        "L-F93-complete-equivalence",
+        "L-F93-distance-preserving-circuits",
+        "L-F93-covers-versus-primitive",
+        "L-F93-group-distance-mechanism",
+        "L-F93-logical-gadgets",
+        "L-F93-distance-252-16",
+        "L-F93-distance-306-22",
+        "L-F93-distance-288-20",
+        "L-F93-distance-288-14",
+        "L-F94-nonaffine-lifts"
+      ],
+      "added_paper_ids": [
+        "F92",
+        "F93",
+        "F94"
+      ],
+      "added_entries": 13,
+      "added_eligible_targets": 1,
+      "new_paper_records": 3,
+      "full_text_screens_added": 3,
+      "completed_targets_added": 0,
+      "incomplete_paper_records_added": 0,
+      "report": "literature/truncated-distance12-source-screening.json"
+    },
+    {
+      "id": "gallager-absorbing-sources-2026-10-26",
+      "checked_on": "2026-10-26",
+      "summary": "P09 unrestricted statement refuted by checked counterexample. One complete historical CSS source yields six held/direction entries; one classical excerpt remains an access gap. No new eligible target.",
+      "baseline": {
+        "canonical_entries": 338,
+        "eligible_targets": 148,
+        "paper_records": 128,
+        "full_text_screens": 117,
+        "verified_complete_lean_targets": 5
+      },
+      "added_target_ids": [
+        "L-F95-bell-correlations",
+        "L-F95-asymmetric-gv",
+        "L-F95-stochastic-model",
+        "L-F95-noisy-capacity",
+        "L-F95-noisy-correction",
+        "L-F95-small-experiments"
+      ],
+      "added_paper_ids": [
+        "F95",
+        "F96"
+      ],
+      "added_entries": 6,
+      "added_eligible_targets": 0,
+      "new_paper_records": 2,
+      "full_text_screens_added": 1,
+      "completed_targets_added": 1,
+      "incomplete_paper_records_added": 1,
+      "report": "literature/gallager-absorbing-source-screening.json"
+    },
+    {
+      "id": "connected-gallager-sources-2026-10-26",
+      "checked_on": "2026-10-26",
+      "summary": "Connected/coupled P09 follow-up adds no completed canonical source target. Two stabilizer-entanglement background sources contribute nine questions/directions; two precise questions enter the denominator with current status unassessed. One full main text and one relevant-section/supplement gap screen are distinguished.",
+      "baseline": {
+        "canonical_entries": 344,
+        "eligible_targets": 148,
+        "paper_records": 130,
+        "full_text_screens": 118,
+        "verified_complete_lean_targets": 6
+      },
+      "added_target_ids": [
+        "L-F97-computation-entanglement",
+        "L-F97-stabilizer-witnesses",
+        "L-F98-entangled-nonlocal-classification",
+        "L-F98-pure-gme-gmnl",
+        "L-F98-qudit-gme-mfnl",
+        "L-F98-bell-inequalities",
+        "L-F98-experimental-nonlocality",
+        "L-F98-tighter-nonlocality-bound",
+        "L-F97-multipartite-conversion"
+      ],
+      "added_paper_ids": [
+        "F97",
+        "F98"
+      ],
+      "added_entries": 9,
+      "added_eligible_targets": 2,
+      "new_paper_records": 2,
+      "full_text_screens_added": 1,
+      "completed_targets_added": 0,
+      "incomplete_paper_records_added": 1,
+      "report": "literature/connected-gallager-source-screening.json"
+    },
+    {
+      "id": "c16-continuation-source-leads-2026-10-27",
+      "checked_on": "2026-10-27",
+      "summary": "Two related primary full texts retrieved during C16 research. Relevant passages and candidate questions preserved; exhaustive screens interrupted by the fixed deadline. No zero-question, current-resolution or Lean claim.",
+      "baseline": {
+        "canonical_entries": 353,
+        "eligible_targets": 150,
+        "paper_records": 132,
+        "full_text_screens": 119,
+        "verified_complete_lean_targets": 6
+      },
+      "added_target_ids": [],
+      "added_paper_ids": [
+        "F152",
+        "F153"
+      ],
+      "added_entries": 0,
+      "added_eligible_targets": 0,
+      "new_paper_records": 2,
+      "full_text_screens_added": 0,
+      "completed_targets_added": 0,
+      "incomplete_paper_records_added": 2,
+      "report": "literature/c16-continuation-source-screening.json",
+      "identifier_reconciliation_note": "Earlier C16 IDs F99/F100, then branch-local F143/F144, are now F152/F153 after preserving published master SEM sources F143/F144. Historical frozen reports retain their then-current identifiers."
+    },
+    {
+      "id": "symmetric-css-sources-2026-10-26",
+      "checked_on": "2026-10-26",
+      "summary": "Two primary full texts; seven broad directions or held formulations, no precise-target denominator or completed-canonical-target delta.",
+      "baseline": {
+        "canonical_entries": 353,
+        "eligible_targets": 150,
+        "paper_records": 132,
+        "full_text_screens": 119,
+        "verified_complete_lean_targets": 6
+      },
+      "added_target_ids": [
+        "L-F99-self-correction",
+        "L-F99-physical-realization",
+        "L-F99-emergent-order",
+        "L-F100-architecture-cost",
+        "L-F100-gamma-bound",
+        "L-F100-explicit-good-families",
+        "L-F100-ccz-normal-codes"
+      ],
+      "added_paper_ids": [
+        "F99",
+        "F100"
+      ],
+      "added_entries": 7,
+      "added_eligible_targets": 0,
+      "new_paper_records": 2,
+      "full_text_screens_added": 2,
+      "completed_targets_added": 0,
+      "report": "literature/symmetric-css-source-screening.json"
+    },
+    {
+      "id": "symmetric-css-editorial-sources-2026-10-26",
+      "checked_on": "2026-10-26",
+      "summary": "One previously uninspected classical variant full text contributes three broad directions. Existing P10 quantum redundancy lead identified and deduplicated; full-text comparison remains access-limited.",
+      "baseline": {
+        "canonical_entries": 360,
+        "eligible_targets": 150,
+        "paper_records": 134,
+        "full_text_screens": 121,
+        "verified_complete_lean_targets": 6
+      },
+      "added_target_ids": [
+        "L-F101-prevalence",
+        "L-F101-hybrid-decoding",
+        "L-F101-decoder-dependent-structure"
+      ],
+      "added_paper_ids": [
+        "F101"
+      ],
+      "added_entries": 3,
+      "added_eligible_targets": 0,
+      "new_paper_records": 1,
+      "full_text_screens_added": 1,
+      "completed_targets_added": 0,
+      "report": "literature/symmetric-css-editorial-source-screening.json"
+    },
+    {
+      "id": "unl-sem-seed-2026-10-26",
+      "checked_on": "2026-10-26",
+      "summary": "58 dissertation metadata seeds, all-author discovery and mathematical/statistical question screening of selected subsequent works. Social and empirical-only questions excluded.",
+      "baseline": {
+        "canonical_entries": 363,
+        "eligible_targets": 150,
+        "paper_records": 135,
+        "full_text_screens": 122,
+        "verified_complete_lean_targets": 6
+      },
+      "added_target_ids": [
+        "L-F103-pleiotropy-linked",
+        "L-F103-missing-phenotypes",
+        "L-F103-mixed-outcomes",
+        "L-F103-experimental-design",
+        "L-F102-correlated-residuals",
+        "L-F102-nonlinear-traits",
+        "L-F106-dynamic-fit-robustness",
+        "L-F106-dynamic-fit-multilevel"
+      ],
+      "added_paper_ids": [
+        "F102",
+        "F103",
+        "F104",
+        "F105",
+        "F106",
+        "F107",
+        "F108",
+        "F109",
+        "F110",
+        "F111",
+        "F112",
+        "F113",
+        "F114",
+        "F115",
+        "F116",
+        "F117",
+        "F118",
+        "F119",
+        "F120",
+        "F121",
+        "F122",
+        "F123",
+        "F124",
+        "F125",
+        "F126",
+        "F127"
+      ],
+      "added_entries": 8,
+      "added_eligible_targets": 0,
+      "new_paper_records": 26,
+      "full_text_screens_added": 14,
+      "incomplete_paper_records_added": 12,
+      "completed_targets_added": 0,
+      "report": "literature/unl-sem/README.md",
+      "seed_records_added": 58
+    },
+    {
+      "id": "unl-sem-cfa-expansion-2026-10-26",
+      "checked_on": "2026-10-26",
+      "baseline": {
+        "canonical_entries": 371,
+        "eligible_targets": 150,
+        "paper_records": 161,
+        "full_text_screens": 136,
+        "verified_complete_lean_targets": 6
+      },
+      "added_target_ids": [
+        "L-F132-subset-score-precision",
+        "L-F134-interpretation-detection"
+      ],
+      "added_paper_ids": [
+        "F128",
+        "F129",
+        "F130",
+        "F131",
+        "F132",
+        "F133",
+        "F134",
+        "F135",
+        "F136",
+        "F137",
+        "F138",
+        "F139",
+        "F140"
+      ],
+      "added_entries": 2,
+      "added_eligible_targets": 0,
+      "new_paper_records": 13,
+      "full_text_screens_added": 7,
+      "incomplete_paper_records_added": 6,
+      "completed_targets_added": 0,
+      "seed_records_added": 41,
+      "report": "literature/unl-sem/CFA-EXPANSION.md"
+    },
+    {
+      "id": "unl-sem-retrieval-repair-2026-10-26",
+      "checked_on": "2026-10-26",
+      "baseline": {
+        "canonical_entries": 373,
+        "eligible_targets": 150,
+        "paper_records": 174,
+        "full_text_screens": 143,
+        "verified_complete_lean_targets": 6
+      },
+      "added_target_ids": [],
+      "added_paper_ids": [
+        "F141",
+        "F142"
+      ],
+      "added_entries": 0,
+      "added_eligible_targets": 0,
+      "new_paper_records": 2,
+      "full_text_screens_added": 3,
+      "existing_gap_sources_completed": [
+        "F139"
+      ],
+      "incomplete_paper_records_added": -1,
+      "incomplete_delta_note": "Net decrease of one: F139 was recovered and fully screened; two new records are fully screened.",
+      "completed_targets_added": 0,
+      "seed_records_added": 0,
+      "existing_seed_full_text_screens_added": 7,
+      "report": "literature/unl-sem/RETRIEVAL-REPAIR.md"
+    },
+    {
+      "id": "l-f102-replication-sources-2026-10-27",
+      "checked_on": "2026-10-27",
+      "added_target_ids": [
+        "L-F145-generic-mixed-graph",
+        "L-F146-half-trek-gap",
+        "L-F147-polytime-ancestral"
+      ],
+      "added_paper_ids": [
+        "F143",
+        "F144",
+        "F145",
+        "F146",
+        "F147",
+        "F148",
+        "F150",
+        "F151"
+      ],
+      "added_entries": 3,
+      "added_eligible_targets": 0,
+      "new_paper_records": 8,
+      "full_text_screens_added": 6,
+      "incomplete_paper_records_added": 2,
+      "completed_targets_added": 0,
+      "seed_records_added": 0,
+      "report": "formalization/correlated-residuals/INVESTIGATION.md"
+    },
+    {
+      "id": "c16-literature-techniques-2026-10-28",
+      "checked_on": "2026-10-28",
+      "baseline": {
+        "canonical_entries": 376,
+        "eligible_targets": 150,
+        "paper_records": 186,
+        "full_text_screens": 152,
+        "verified_complete_lean_targets": 6
+      },
+      "added_target_ids": [
+        "L-F152-binary-rank-multiplicativity",
+        "L-F152-domino-asymptotic",
+        "L-F152-strict-cover-asymptotic-gap",
+        "L-F152-domino-more-powers",
+        "L-F152-domino-rational-interpretation",
+        "L-F154-structured-mim-methods",
+        "L-F156-multipartite-separable-unit"
+      ],
+      "added_paper_ids": [
+        "F154",
+        "F155",
+        "F156"
+      ],
+      "added_entries": 7,
+      "added_eligible_targets": 4,
+      "new_paper_records": 3,
+      "full_text_screens_added": 4,
+      "existing_gap_sources_completed": [
+        "F152"
+      ],
+      "incomplete_paper_records_added": -1,
+      "completed_targets_added": 0,
+      "report": "formalization/canonical-width/c16/LITERATURE-TECHNIQUES.md",
+      "summary": "Four source screens: three new full texts and completion of the older F152 gap. Method recommendation, not C16 resolution. F153 remains an explicit separate incomplete record."
+    },
+    {
+      "id": "c16-overnight-source-recovery-2026-10-28",
+      "checked_on": "2026-10-28",
+      "baseline": {
+        "canonical_entries": 383,
+        "eligible_targets": 154,
+        "paper_records": 189,
+        "full_text_screens": 156,
+        "verified_complete_lean_targets": 6
+      },
+      "added_target_ids": [
+        "L-F153-cutwidth-base",
+        "L-F153-fast-representatives",
+        "L-F153-mimsup-computability",
+        "L-F153-noninteger-mimsup",
+        "L-F153-random-mimsup",
+        "L-F153-mimsup-him-functional",
+        "L-F153-mimsup-support-functional",
+        "L-F153-strict-mimsup-support",
+        "L-F153-nonprojective-not-prime",
+        "L-F153-strong-projectivity",
+        "L-F153-nonprojective-lowerbounds",
+        "L-F153-fine-grained-courcelle",
+        "L-F153-multicolor-ramsey-growth",
+        "L-F153-shannon-capacity-C7",
+        "L-F153-matrix-multiplication-exponent"
+      ],
+      "added_paper_ids": [
+        "F157"
+      ],
+      "added_entries": 15,
+      "added_eligible_targets": 6,
+      "new_paper_records": 1,
+      "full_text_screens_added": 2,
+      "existing_gap_sources_completed": [
+        "F153"
+      ],
+      "incomplete_paper_records_added": -1,
+      "completed_targets_added": 0,
+      "report": "formalization/canonical-width/c16/OVERNIGHT-RESEARCH.md",
+      "summary": "Recovered F153 and compared F157.15 canonical questions/directions/gates, including2 borrowed context quantities;6 precise source targets.11 repeated occurrences in F157. Two support-rank targets held after a field-scope counterexample audit. No current-resolution/Lean checks or source-question completion claimed."
+    },
+    {
+      "id": "c16-parity-cdcl-screen-20261028",
+      "checked_on": "2026-10-28",
+      "baseline": {
+        "canonical_entries": 398,
+        "eligible_targets": 160,
+        "paper_records": 190,
+        "full_text_screens": 158,
+        "verified_complete_lean_targets": 6
+      },
+      "added_target_ids": [
+        "L-F158-parity-heuristic-integration",
+        "L-F158-cnf-specific-parity-branching",
+        "L-F158-semantic-1uip",
+        "L-F158-parity-clause-minimization"
+      ],
+      "added_paper_ids": [
+        "F158"
+      ],
+      "added_entries": 4,
+      "added_eligible_targets": 0,
+      "new_paper_records": 1,
+      "full_text_screens_added": 1,
+      "completed_targets_added": 0,
+      "report": "formalization/canonical-width/c16/THEORY-LOOP.md",
+      "summary": "Full21-page Beame-Sun SAT2026 screen: four broad/semantic source directions, present-resolution and Lean checks unassessed. Published theorem and pinned development solver do not settle a C16 case. Current cohort402 entries,160 eligible,191 paper records,159 full-text screens,6 completed Lean targets"
+    },
+    {
+      "id": "c16-algebraic-sources-screen-20261028",
+      "checked_on": "2026-10-28",
+      "baseline": {
+        "canonical_entries": 402,
+        "eligible_targets": 160,
+        "paper_records": 191,
+        "full_text_screens": 159,
+        "verified_complete_lean_targets": 6
+      },
+      "added_target_ids": [
+        "L-F159-certificate-degree-lower-bounds",
+        "L-F159-certificate-degree-upper-bounds",
+        "L-F159-clique-degree-cutters",
+        "L-F159-coloring-degree-growth",
+        "L-F161-proof-producing-cdcl-t",
+        "L-F162-iterative-solver-extensions"
+      ],
+      "added_paper_ids": [
+        "F159",
+        "F160",
+        "F161",
+        "F162"
+      ],
+      "added_entries": 6,
+      "added_eligible_targets": 0,
+      "new_paper_records": 4,
+      "full_text_screens_added": 4,
+      "completed_targets_added": 0,
+      "report": "formalization/canonical-width/c16/ALGEBRAIC-CONTINUATION.md",
+      "summary": "Four complete algebraic/parity-method papers: six broad historical directions/formulation gates; no additional precise target or Lean completion. NulLA symmetry requires an invertible group order in the coefficient field. Current-resolution followthrough finds later leads but is not a complete census."
+    },
+    {
+      "id": "c16-strategy-sources-screen-20261029",
+      "checked_on": "2026-10-29",
+      "baseline": {
+        "canonical_entries": 408,
+        "eligible_targets": 160,
+        "paper_records": 195,
+        "full_text_screens": 163,
+        "verified_complete_lean_targets": 6
+      },
+      "added_target_ids": [
+        "L-F164-filtering-search-guarantees",
+        "L-F164-side-constraint-applications",
+        "L-F164-symmetry-implementation",
+        "L-F164-faster-exact-counting",
+        "L-F164-approximate-counting",
+        "L-F164-uniform-sampling",
+        "L-F164-special-pattern-detection",
+        "L-F164-proof-logging",
+        "L-F164-automatic-configuration",
+        "L-F164-application-benchmarks",
+        "L-F165-single-clause-inprocessing",
+        "L-F165-external-proof-production",
+        "L-F165-restart-backtrack-control",
+        "L-F165-solver-state-access",
+        "L-F165-further-applications",
+        "L-F165-cvc5-tuning"
+      ],
+      "added_paper_ids": [
+        "F164",
+        "F165",
+        "F166",
+        "F167",
+        "F168",
+        "F169",
+        "F170",
+        "F171",
+        "F172"
+      ],
+      "added_entries": 16,
+      "added_eligible_targets": 0,
+      "new_paper_records": 9,
+      "full_text_screens_added": 2,
+      "incomplete_paper_records_added": 7,
+      "completed_targets_added": 0,
+      "report": "formalization/canonical-width/c16/STRATEGY-REASSESSMENT.md",
+      "summary": "Two complete solver-method papers add sixteen historical broad directions/method requests. Seven gated primary metadata/selected-passage leads retain null question counts; none is called inaccessible merely because full retrieval was not prioritized. No new eligible target or Lean completion."
+    },
+    {
+      "id": "c16-cunningham-membership-method-lead-20261030",
+      "checked_on": "2026-10-30",
+      "baseline": {
+        "canonical_entries": 424,
+        "eligible_targets": 160,
+        "paper_records": 204,
+        "full_text_screens": 165,
+        "verified_complete_lean_targets": 6
+      },
+      "added_target_ids": [],
+      "added_paper_ids": [
+        "F173"
+      ],
+      "added_entries": 0,
+      "added_eligible_targets": 0,
+      "new_paper_records": 1,
+      "full_text_screens_added": 0,
+      "incomplete_paper_records_added": 0,
+      "completed_targets_added": 0,
+      "report": "formalization/canonical-width/c16/COUPLING-CONTINUATION.md",
+      "summary": "One publisher-indexed abstract/author-metadata membership-method lead. Full text and source questions remain unassessed; no canonical question or Lean result added.",
+      "merge_note": "Its one incomplete record (F173) was completed by fetched-papers-2026-11-02 on master."
+    },
+    {
+      "id": "c16-push-relabel-source-screening-20261030",
+      "checked_on": "2026-10-30",
+      "baseline": {
+        "canonical_entries": 424,
+        "eligible_targets": 160,
+        "paper_records": 205,
+        "full_text_screens": 165,
+        "verified_complete_lean_targets": 6
+      },
+      "added_target_ids": [
+        "L-F176-avoid-smallest-tight-sets",
+        "L-F176-simpler-submodular-flow"
+      ],
+      "added_paper_ids": [
+        "F174",
+        "F175",
+        "F176",
+        "F177"
+      ],
+      "added_entries": 2,
+      "added_eligible_targets": 0,
+      "new_paper_records": 4,
+      "full_text_screens_added": 3,
+      "incomplete_paper_records_added": 1,
+      "completed_targets_added": 0,
+      "report": "formalization/canonical-width/c16/two-basis-results/literature/canonical-source-accounting.json",
+      "summary": "Three full primary texts screened and one later proceedings metadata record. Two broad TR13-02 directions are inventoried without current-resolution or Lean claims. TR13-01 adaptation is addressed in TR13-02 and is not added as an open target. Frank–Miklós Section6.2 question is answered within its own paper."
+    },
+    {
+      "id": "c16-owner-lift-source-screening-20261030",
+      "checked_on": "2026-10-30",
+      "baseline": {
+        "canonical_entries": 426,
+        "eligible_targets": 160,
+        "paper_records": 209,
+        "full_text_screens": 168,
+        "verified_complete_lean_targets": 6
+      },
+      "added_target_ids": [
+        "L-F178-m2-square-strong-polynomial",
+        "L-F178-box-tdi-algorithms",
+        "L-F178-inverse-optimization-algorithms",
+        "L-F179-polymatroid-norm-constraints"
+      ],
+      "added_paper_ids": [
+        "F178",
+        "F179",
+        "F180",
+        "F181"
+      ],
+      "added_entries": 4,
+      "added_eligible_targets": 1,
+      "new_paper_records": 4,
+      "full_text_screens_added": 2,
+      "incomplete_paper_records_added": 2,
+      "completed_targets_added": 0,
+      "report": "literature/owner-lift-20261030/ACCOUNTING.md",
+      "summary": "Two complete primary screens add one specific M2 square-minimization algorithm question and three broad directions. Two targeted-only follow-ups have null question counts. Weighted M-convex square minimization is known solvable according to later primary evidence; no new resolution or Lean completion is claimed."
+    },
+    {
+      "id": "fetched-papers-2026-11-02",
+      "checked_on": "2026-11-02",
+      "added_target_ids": [
+        "L-F182-stacking-mse-asymptotics",
+        "L-F173-strongly-polynomial-sfm"
+      ],
+      "added_paper_ids": [
+        "F182",
+        "F183",
+        "F184",
+        "F185",
+        "F186"
+      ],
+      "added_entries": 2,
+      "added_eligible_targets": 1,
+      "new_paper_records": 6,
+      "full_text_screens_added": 7,
+      "incomplete_paper_records_added": -1,
+      "completed_targets_added": 0,
+      "seed_records_added": 0,
+      "existing_gap_sources_completed": [
+        "F150"
+      ],
+      "report": "literature/fetched-papers-2026-11-02.md",
+      "summary": "Seven verified fetch manifests were screened. Five citing papers of Mi et al. 2010 are new records F182–F186. F150, previously an access gap, now has a complete-text screen with question count 0. Cunningham 1984 is F173. One method direction and one eligible algorithmic question were added. Present resolution and Lean discovery were not assessed. PDF bytes are not committed.",
+      "merge_note": "F173 was first indexed by c16-cunningham-membership-method-lead-20261030 on the C16 branch; this extension completed its full-text screen."
+    },
+    {
+      "id": "fetch-ingest-11-12-2026-11-02",
+      "checked_on": "2026-11-02",
+      "added_target_ids": [
+        "L-F187-nonabsorbing-failure-sets",
+        "L-F187-gallager-b-convergence-bound",
+        "L-F187-redundancy-other-families",
+        "L-F188-finite-quotient-tensor"
+      ],
+      "added_paper_ids": [
+        "F187",
+        "F188"
+      ],
+      "added_entries": 4,
+      "added_eligible_targets": 1,
+      "new_paper_records": 2,
+      "full_text_screens_added": 2,
+      "incomplete_paper_records_added": 0,
+      "completed_targets_added": 0,
+      "seed_records_added": 0,
+      "report": "literature/fetched-papers-2026-11-02-issues-11-12.md",
+      "summary": "Fetch issues 11 and 12 were screened. Issue 11 is the Morris dissertation already stored as source-manifest id 2025-Morris; F187 links that seed and does not add a second file. Three Chapter 6 directions were recorded. Issue 12 is arXiv:2502.15166v2, a new row F188. Conjecture 7.2 is refuted in the paper. Conjecture 7.4 is the one eligible target. Present resolution and Lean discovery were not assessed. PDF bytes are not committed."
+    },
+    {
+      "id": "fetch-ingest-2026-11-09",
+      "checked_on": "2026-11-09",
+      "added_target_ids": [
+        "L-F189-rdd-mediation-ci-correction",
+        "L-F194-polytomous-generalizations",
+        "L-F195-realtime-decoder",
+        "L-F195-belief-matching-speed",
+        "L-F195-qldpc-decoder-runtime",
+        "L-F195-memory-in-computation",
+        "L-F195-sigf-other-codes",
+        "L-F195-floquet-variants",
+        "L-F196-qpsk-analytical-bound",
+        "L-F196-composable-general-attacks",
+        "L-F196-2t-universal-gates",
+        "L-F196-exact-correction-criterion",
+        "L-F196-explicit-recovery",
+        "L-F196-stabilizer-gate-tradeoff",
+        "L-F196-construction-relations",
+        "L-F198-bposd-improvements",
+        "L-F198-coprime-dimensions",
+        "L-F198-open-boundaries",
+        "L-F198-measurement-errors",
+        "L-F198-statphys-threshold",
+        "L-F198-biased-2d-3d"
+      ],
+      "added_paper_ids": [
+        "F189",
+        "F190",
+        "F191",
+        "F192",
+        "F193",
+        "F194",
+        "F195",
+        "F196",
+        "F197",
+        "F198",
+        "F199"
+      ],
+      "added_entries": 21,
+      "added_eligible_targets": 0,
+      "new_paper_records": 11,
+      "full_text_screens_added": 11,
+      "incomplete_paper_records_added": 0,
+      "completed_targets_added": 0,
+      "seed_records_added": 0,
+      "report": "literature/fetched-papers-2026-11-09.md",
+      "summary": "Eleven fetched texts were screened. Each already had a replication folder or, for Chen, only an unmerged pull-request note, and each now has one bibliography row F189–F199 pointing at that material. Jeffries matches UNL-SEM-D055 byte for byte. Abbott's fetch hash matches formalization/abbott-ctse and differs from the UNL-SEM-D067 seed hash, which is left in place. Chen's fetched file is 204 pages and differs from the issue's earlier hash; Kupzyk's fetched file is 143 pages and differs from the replication's earlier hash. Twenty-one directions were recorded and none is an eligible precise target. Present resolution and Lean discovery were not assessed. PDF bytes are not committed."
+    }
+  ]
+}

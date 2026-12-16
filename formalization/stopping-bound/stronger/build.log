@@ -1,0 +1,592 @@
+⚠ [2473/2561] Replayed PartitionBound
+warning: PartitionBound.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PartitionBound.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2474/2561] Ran PartitionBound:irArts
+warning: PartitionBound.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PartitionBound.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2775/3025] Replayed GramObstruction
+warning: GramObstruction.lean: imports `Mathlib.LinearAlgebra.Matrix.Circulant` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GramObstruction.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GramObstruction.lean: imports `Mathlib.Data.Fintype.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GramObstruction.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GramObstruction.lean:14:0: automatically included section variable(s) unused in theorem `GramStopping.paired_gram`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GramObstruction.lean:22:0: automatically included section variable(s) unused in theorem `GramStopping.doubled_gram`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GramObstruction.lean:43:0: automatically included section variable(s) unused in theorem `GramStopping.doubled_css`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GramObstruction.lean:48:30: This simp argument is unused:
+  transpose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.sum_bool]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2776/3025] Ran GramObstruction:irArts
+warning: GramObstruction.lean: imports `Mathlib.LinearAlgebra.Matrix.Circulant` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GramObstruction.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GramObstruction.lean: imports `Mathlib.Data.Fintype.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: GramObstruction.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2797/3025] Replayed SidonMatrices
+warning: SidonMatrices.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: SidonMatrices.lean:14:0: automatically included section variable(s) unused in theorem `SidonStopping.entry`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SidonMatrices.lean:54:40: This simp argument is unused:
+  add_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SidonMatrices.lean:62:0: automatically included section variable(s) unused in theorem `SidonStopping.coefficient_sum`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SidonMatrices.lean:63:14: This simp argument is unused:
+  ← sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SidonMatrices.lean:82:92: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.sum_bool, Bool.false_eq_true, ↓reduceIte, mul_zero, mul_one, sum_const_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2798/3025] Ran SidonMatrices:irArts
+warning: SidonMatrices.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2801/3025] Replayed BicycleBaseCore
+warning: BicycleBaseCore.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: BicycleBaseCore.lean:48:49: This simp argument is unused:
+  add_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [col, shiftV, shiftC, add_comm, add_assoc, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2802/3025] Ran BicycleBaseCore:irArts
+warning: BicycleBaseCore.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2805/3025] Replayed BicycleFamilyCore
+warning: BicycleFamilyCore.lean:91:23: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:97:23: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:103:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:103:27: Unused tactic linter: `(revert hh; decide +kernel)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:109:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:109:27: Unused tactic linter: `(revert hh; decide +kernel)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:117:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:117:27: Unused tactic linter: `(revert hh; decide +kernel)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:123:23: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:129:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:129:27: Unused tactic linter: `(revert hh; decide +kernel)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:135:23: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:143:23: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:149:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:149:27: Unused tactic linter: `(revert hh; decide +kernel)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:155:23: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:161:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:161:27: Unused tactic linter: `(revert hh; decide +kernel)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:169:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:169:27: Unused tactic linter: `(revert hh; decide +kernel)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:175:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:175:27: Unused tactic linter: `(revert hh; decide +kernel)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:181:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:181:27: Unused tactic linter: `(revert hh; decide +kernel)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:187:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:187:27: Unused tactic linter: `(revert hh; decide +kernel)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:195:23: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:201:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:201:27: Unused tactic linter: `(revert hh; decide +kernel)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:207:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:207:27: Unused tactic linter: `(revert hh; decide +kernel)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:213:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:213:27: Unused tactic linter: `(revert hh; decide +kernel)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:221:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:221:27: Unused tactic linter: `(revert hh; decide +kernel)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:227:23: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:233:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:233:27: Unused tactic linter: `(revert hh; decide +kernel)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:239:23: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:239:27: Unused tactic linter: `(revert hh; decide +kernel)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleFamilyCore.lean:103:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: BicycleFamilyCore.lean:109:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: BicycleFamilyCore.lean:117:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: BicycleFamilyCore.lean:129:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: BicycleFamilyCore.lean:149:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: BicycleFamilyCore.lean:161:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: BicycleFamilyCore.lean:169:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: BicycleFamilyCore.lean:175:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: BicycleFamilyCore.lean:181:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: BicycleFamilyCore.lean:187:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: BicycleFamilyCore.lean:201:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: BicycleFamilyCore.lean:207:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: BicycleFamilyCore.lean:213:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: BicycleFamilyCore.lean:221:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: BicycleFamilyCore.lean:233:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: BicycleFamilyCore.lean:239:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: BicycleFamilyCore.lean:91:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: BicycleFamilyCore.lean:97:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: BicycleFamilyCore.lean:123:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: BicycleFamilyCore.lean:135:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: BicycleFamilyCore.lean:143:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: BicycleFamilyCore.lean:155:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: BicycleFamilyCore.lean:195:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: BicycleFamilyCore.lean:227:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2809/3025] Replayed BicycleMatrices
+warning: BicycleMatrices.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: BicycleMatrices.lean:3:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+warning: BicycleMatrices.lean:20:81: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [HX, GramStopping.paired, A, Matrix.circulant, coef, E, col, sub_eq_iff_eq_add, add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2810/3025] Ran BicycleMatrices:irArts
+warning: BicycleMatrices.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2813/3025] Replayed BicycleLogical
+warning: BicycleLogical.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: BicycleLogical.lean:6:0: automatically included section variable(s) unused in theorem `Bicycle.Family.sixList_nodup`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: BicycleLogical.lean:18:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: BicycleLogical.lean:20:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: BicycleLogical.lean:11:0: automatically included section variable(s) unused in theorem `Bicycle.Family.HX_count`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: BicycleLogical.lean:23:0: automatically included section variable(s) unused in theorem `Bicycle.Family.six_count_even`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: BicycleLogical.lean:25:80: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sixList, List.flatMap_cons, List.flatMap_nil, List.append_nil, List.countP_append, col,
+    Bool.false_eq_true, ↓reduceIte, List.countP_cons, List.countP_nil, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: BicycleLogical.lean:63:21: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleLogical.lean:63:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: BicycleLogical.lean:84:17: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BicycleLogical.lean:84:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2814/3025] Ran BicycleLogical:irArts
+warning: BicycleLogical.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2819/3025] Replayed KernelStopping
+warning: KernelStopping.lean:10:0: automatically included section variable(s) unused in theorem `BinaryStopping.kernel_stopping`:
+  [DecidableEq V]
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableEq C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2823/3025] Replayed JointSidon
+warning: JointSidon.lean:15:0: automatically included section variable(s) unused in theorem `JointSidon.entry`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: JointSidon.lean:23:0: automatically included section variable(s) unused in theorem `JointSidon.joined_product`:
+  [AddCommGroup G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2827/3025] Replayed PowersThree
+warning: PowersThree.lean: imports `Mathlib.Algebra.Order.GroupWithZero.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PowersThree.lean:56:2: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PowersThree.lean:81:2: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2828/3025] Ran PowersThree:irArts
+warning: PowersThree.lean: imports `Mathlib.Algebra.Order.GroupWithZero.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2831/3025] Replayed JointMatrices
+warning: JointMatrices.lean:5:0: automatically included section variable(s) unused in theorem `JointSidon.coeff_sum`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: JointMatrices.lean:7:28: This simp argument is unused:
+  ← sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [SidonStopping.coeff]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: JointMatrices.lean:47:92: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.sum_bool, Bool.false_eq_true, ↓reduceIte, mul_zero, mul_one, sum_const_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5518/5578] Replayed SpectralPlane
+warning: SpectralPlane.lean: imports `Mathlib.LinearAlgebra.Matrix.Reindex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: SpectralPlane.lean:10:0: automatically included section variable(s) unused in theorem `StoppingPlane.norm_expand`:
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SpectralPlane.lean:18:0: automatically included section variable(s) unused in theorem `StoppingPlane.energy_expand`:
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [5519/5578] Ran SpectralPlane:irArts
+warning: SpectralPlane.lean: imports `Mathlib.LinearAlgebra.Matrix.Reindex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5520/5578] Replayed SpectralMoment
+warning: SpectralMoment.lean:7:0: automatically included section variable(s) unused in theorem `StoppingMoment.eigs_sq_trace`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SpectralMoment.lean:20:76: This simp argument is unused:
+  hA
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [StoppingSpectral.eigs, Matrix.IsHermitian.eigenvalues]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SpectralMoment.lean:22:0: automatically included section variable(s) unused in theorem `StoppingMoment.trace_gram_sq`:
+  [DecidableEq C]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq C] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SpectralMoment.lean:42:0: automatically included section variable(s) unused in theorem `StoppingMoment.gram_entry`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SpectralMoment.lean:52:0: automatically included section variable(s) unused in theorem `StoppingMoment.overlap_diag`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SpectralMoment.lean:91:15: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [5522/5578] Replayed MomentBound
+warning: MomentBound.lean:7:0: automatically included section variable(s) unused in theorem `StoppingMoment.row_sum`:
+  [Fintype C]
+  [DecidableEq C]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] [DecidableEq C] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [5538/5578] Replayed MomentExcess
+warning: MomentExcess.lean:13:0: automatically included section variable(s) unused in theorem `StoppingMoment.pair_nonneg`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: MomentExcess.lean:31:80: This simp argument is unused:
+  zero_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairExcess, h, ↓reduceIte, sub_zero, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MomentExcess.lean:45:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MomentExcess.lean:45:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MomentExcess.lean:39:0: automatically included section variable(s) unused in theorem `StoppingMoment.pair_symm`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: MomentExcess.lean:63:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [5542/5578] Replayed GlobalMomentFamily
+warning: GlobalMomentFamily.lean:17:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [5544/5578] Replayed PowersFamily
+warning: PowersFamily.lean:37:2: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [5550/5578] Replayed SidonBad
+warning: SidonBad.lean:10:0: automatically included section variable(s) unused in theorem `SidonStopping.twin_card`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SidonBad.lean:32:0: automatically included section variable(s) unused in theorem `SidonStopping.bad_lower_two`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: SidonBad.lean:39:0: automatically included section variable(s) unused in theorem `SidonStopping.bad_entry`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [5554/5578] Replayed BothGram
+warning: BothGram.lean:7:0: automatically included section variable(s) unused in theorem `SidonStopping.badZReal_entry`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: BothGram.lean:9:0: automatically included section variable(s) unused in theorem `SidonStopping.badZBinary_entry`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [5560/5578] Replayed FiberSums
+warning: FiberSums.lean:17:0: automatically included section variable(s) unused in theorem `StoppingFiber.pullback_sum`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FiberSums.lean:26:0: automatically included section variable(s) unused in theorem `StoppingFiber.kernel_card_pos`:
+  [Fintype K]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [5562/5578] Replayed BicycleCoverEnergy
+warning: BicycleCoverEnergy.lean:7:0: automatically included section variable(s) unused in theorem `Bicycle.CoverEnergy.q_surj`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: BicycleCoverEnergy.lean:28:28: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: BicycleCoverEnergy.lean:28:46: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: BicycleCoverEnergy.lean:30:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: BicycleCoverEnergy.lean:30:47: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [5576/5578] Built StrongerAnswer (39s)
+Build completed successfully (5578 jobs).

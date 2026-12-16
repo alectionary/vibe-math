@@ -1,0 +1,29 @@
+# Author-owned source documents stay local; canonical links are in catalog.json.
+*.pdf
+# The generated manuscript is part of this repository's own research output.
+!formalization/dyadic-rank/paper/output/pdf/dyadic-rank-support.pdf
+!formalization/cyclic-lifts/paper/output/pdf/cyclic-lift-girth-eight.pdf
+!formalization/correlated-residuals/paper/paper.pdf
+!formalization/latent-contrasts/paper/paper.pdf
+!formalization/abbott-ctse/paper/paper.pdf
+!formalization/chumney-sem-small-samples/paper/paper.pdf
+!formalization/koziol-weighted-multilevel/paper/weighted_single_level_versus_multilevel__a_replication_of_koziol_2015.pdf
+!formalization/koziol-weighted-multilevel/source/koziol2015.pdf
+!formalization/polytomous-person-fit/paper/paper.pdf
+!formalization/overgeneral-memory/paper/paper.pdf
+# Full extracted source text and temporary review materials stay local.
+local-extraction/
+__pycache__/
+.DS_Store
+.venv/
+
+# Exact raw copies can be hydrated from the checked lossless archives.
+/formalization/canonical-width/c16/strategy-results/binary-owner-span.lemmas.jsonl
+/formalization/canonical-width/c16/strategy-results/word-owner-pilot.lemmas.jsonl
+/formalization/canonical-width/c16/strategy-results/runtime-state.json
+
+!papers/lift-label-elimination/main.pdf
+!papers/lift-label-elimination/research.zip
+
+# Reassembled from the lossless parts in split-proof-archives.json.
+/formalization/canonical-width/c16/strategy-results/word-followup-case-00.drat.gz
